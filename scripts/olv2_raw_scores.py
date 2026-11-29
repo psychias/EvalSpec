@@ -6,7 +6,7 @@
 
 The dataset holds the score the leaderboard displays (Gemma-7B on BBH: 21.12). The
 leaderboard's table also has the score before rescaling (43.62), which the paper quotes
-in Section 5.1, Section 5.3, Appendix E and Table 8, and which is not in the dataset.
+in Section 5.1, Section 5.3, Appendix A6 and Table 8, and which is not in the dataset.
 
 The table is the Hugging Face dataset `open-llm-leaderboard/contents`. It has not changed
 since 2025-03-20, and the revision read here is fixed, so the numbers cannot move. The

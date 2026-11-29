@@ -1,6 +1,6 @@
 # Judge model, eight judge families
 
-Paper: Appendix M.6. The study in `../judge_sensitivity/` with four more judges and
+Paper: Appendix A14.6. The study in `../judge_sensitivity/` with four more judges and
 results for each of the eight MT-Bench categories. It reuses the contestant answers of
 the first study.
 

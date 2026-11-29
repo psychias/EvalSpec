@@ -6,16 +6,16 @@ score. Section and appendix numbers refer to the paper.
 
 | Paper | What it tests | Folder | Needs |
 |---|---|---|---|
-| Factorial grid (App. M.1, Table 19) | Prompt format, temperature and shot count on BBH, GSM8K and MMLU | [`controlled_eval/`](controlled_eval/) | GPU |
+| Factorial grid (App. A14.1, Table 19) | Prompt format, temperature and shot count on BBH, GSM8K and MMLU | [`controlled_eval/`](controlled_eval/) | GPU |
 | Exp1 (§4, Table 19) | GSM8K under three prompt formats: the answer parser fails on chain-of-thought output | [`controlled_eval/`](controlled_eval/) | GPU |
-| Prompt format on five log-likelihood benchmarks (App. M.1) | Whether the format effect holds outside GSM8K | [`controlled_eval/scripts/`](controlled_eval/scripts/) | GPU |
-| Backend control and full-set check (App. M.1) | GSM8K on the `hf` backend; 200-problem subset against the full test set | [`controlled_eval/`](controlled_eval/) | GPU |
-| Exp2 (§5.1, App. M.4) | MMLU scored by log-likelihood and by generation | [`scoring_mode_eval/`](scoring_mode_eval/) | GPU |
-| Exp3 (§5.3, App. M.5) | lm-evaluation-harness 0.4.3 against 0.4.11 on GSM8K | [`harness_reeval/version_compare/`](harness_reeval/version_compare/) | GPU |
+| Prompt format on five log-likelihood benchmarks (App. A14.1) | Whether the format effect holds outside GSM8K | [`controlled_eval/scripts/`](controlled_eval/scripts/) | GPU |
+| Backend control and full-set check (App. A14.1) | GSM8K on the `hf` backend; 200-problem subset against the full test set | [`controlled_eval/`](controlled_eval/) | GPU |
+| Exp2 (§5.1, App. A14.4) | MMLU scored by log-likelihood and by generation | [`scoring_mode_eval/`](scoring_mode_eval/) | GPU |
+| Exp3 (§5.3, App. A14.5) | lm-evaluation-harness 0.4.3 against 0.4.11 on GSM8K | [`harness_reeval/version_compare/`](harness_reeval/version_compare/) | GPU |
 | BBH re-run (§5.1, §5.3) | Reproducing the leaderboard's Gemma-2-9B BBH score under its own configuration | [`bbh_protocol/`](bbh_protocol/) | GPU |
-| Judge model (App. M.6) | The same answers scored by different judge models | [`judge_sensitivity/`](judge_sensitivity/), [`judge_sensitivity_extended/`](judge_sensitivity_extended/), [`judge_sensitivity_vicuna/`](judge_sensitivity_vicuna/) | OpenRouter key |
-| Temperature panel (App. M.7) | Temperature on GSM8K and on judged MT-Bench answers | [`temperature_panel/`](temperature_panel/) | OpenRouter key |
-| EvalSpec worked example (App. J) | EvalSpec records for one model, and what a harness can fill in | [`evalspec_worked_example/`](evalspec_worked_example/) | none |
+| Judge model (App. A14.6) | The same answers scored by different judge models | [`judge_sensitivity/`](judge_sensitivity/), [`judge_sensitivity_extended/`](judge_sensitivity_extended/), [`judge_sensitivity_vicuna/`](judge_sensitivity_vicuna/) | OpenRouter key |
+| Temperature panel (App. A14.7) | Temperature on GSM8K and on judged MT-Bench answers | [`temperature_panel/`](temperature_panel/) | OpenRouter key |
+| EvalSpec worked example (App. A11) | EvalSpec records for one model, and what a harness can fill in | [`evalspec_worked_example/`](evalspec_worked_example/) | none |
 
 `harness_reeval/` also holds an earlier cross-harness comparison that the final
 paper does not use; its README says which files belong to it.

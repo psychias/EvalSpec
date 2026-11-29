@@ -1,5 +1,5 @@
 """
-Rerun the two cells that were missing from the tables of Appendix M.4 and M.5, with lm-eval 0.4.11 (hf).
+Rerun the two cells that were missing from the tables of Appendix A14.4 and A14.5, with lm-eval 0.4.11 (hf).
 
   Exp3 (harness version): Qwen2.5-7B-Instruct, GSM8K full, 5-shot, seed 123, 0.4.11
      -> the previously omitted 0.4.11 / 7B / seed-123 cell. Result: 78.32.

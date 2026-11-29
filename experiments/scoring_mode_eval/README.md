@@ -1,6 +1,6 @@
 # Exp2: scoring mode on MMLU
 
-Paper: §5.1, Appendix M.4, Table 19. Four models on MMLU, 5-shot, scored by
+Paper: §5.1, Appendix A14.4, Table 19. Four models on MMLU, 5-shot, scored by
 log-likelihood and by generation. Results are in [`../README.md`](../README.md).
 
 | Path | What it is |

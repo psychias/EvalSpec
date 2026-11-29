@@ -1,6 +1,6 @@
 # EvalSpec worked example
 
-Paper: Appendix J.
+Paper: Appendix A11.
 
 | Path | What it is |
 |---|---|

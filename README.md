@@ -1,4 +1,4 @@
-﻿# LLM Evaluation Discrepancies And How To Prevent Them
+﻿# LLM Evaluation Discrepancies and How to Prevent Them
 
 Code, experiment records and paper sources for the paper of the same name, by
 Stylianos Psychias, Hanna Hubarava, Juri Opitz, Pius von Däniken and Andrianos
@@ -344,7 +344,7 @@ models are in [`src/eee_eval/eval_types.py`](src/eee_eval/eval_types.py).
 
 ```bibtex
 @inproceedings{psychias2027discrepancies,
-  title     = {{LLM} Evaluation Discrepancies And How To Prevent Them},
+  title     = {{LLM} Evaluation Discrepancies and How to Prevent Them},
   author    = {Psychias, Stylianos and Hubarava, Hanna and Opitz, Juri and von D{\"a}niken, Pius and Michail, Andrianos},
   booktitle = {Findings of the Association for Computational Linguistics: EACL 2027},
   year      = {2027},

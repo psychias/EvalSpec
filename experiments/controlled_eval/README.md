@@ -1,6 +1,6 @@
 # Factorial grid and its follow-ups
 
-Paper: Appendix M.1 and M.2, Table 19 (factorial grid, Exp1), §4. Design and results are
+Paper: Appendix A14.1 and A14.2, Table 19 (factorial grid, Exp1), §4. Design and results are
 in [`../README.md`](../README.md).
 
 | Path | What it is |

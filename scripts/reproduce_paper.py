@@ -7,7 +7,7 @@ This is the single source of truth for the paper's quantitative claims. It
 rebuilds the canonical aggregate from ``data/`` (ArXiv = the per-benchmark
 ``llm/`` extraction only; audit-sample copies and the naive extraction are
 excluded), recomputes the dataset, coverage and audit numbers of §3, and reads the
-experiment results of §4, §5 and Appendix M from ``experiments/``. All values are written
+experiment results of §4, §5 and Appendix A14 from ``experiments/``. All values are written
 to ``analysis_output/paper_numbers.json`` and printed as a report.
 
 Usage
@@ -71,7 +71,7 @@ LEADERBOARD_SOURCES = {
 }
 ARXIV_SOURCES = {"arxiv_html_llm", "arxiv_html_naive"}
 OLV2 = cp.OLV2
-# Benchmarks on which OLv2 is compared with the other sources (App. F): normalised name -> name in the report.
+# Benchmarks on which OLv2 is compared with the other sources (App. A7): normalised name -> name in the report.
 OLV2_GAP_BENCHMARKS = {"bbh": "BBH", "mmlupro": "MMLU-Pro"}
 
 
@@ -108,7 +108,7 @@ def _cot_recorded(cot_flag, prompt_template) -> bool:
 # counts for shots in the same way). cot_true: the records that say yes.
 COVERAGE_FIELDS: dict[str, Callable[[dict], bool]] = {
     "shots": lambda r: _present(r.get("shots")),
-    # the harness of a record is its eval_library.name (App. C)
+    # the harness of a record is its eval_library.name (App. A4)
     "harness": lambda r: _present(r.get("eval_library", r.get("harness"))),
     "prompt_template": lambda r: _prompt_present(r.get("prompt_template")),
     "temperature": lambda r: _present(r.get("temperature")),
@@ -189,7 +189,7 @@ def coverage_numbers(rows: list[dict], fields=None, leaderboards=None) -> dict:
 
 
 def collision_numbers(path: Path | None = None) -> dict:
-    """Section 3.3 collisions and the OLv2 direction of App. F (scripts/collision_prevalence.py)."""
+    """Section 3.3 collisions and the OLv2 direction of App. A7 (scripts/collision_prevalence.py)."""
     _rows, cells = cp.load_cells(path)
     out = cp.prevalence(cells)
     gaps = cp.reference_gaps(cells, OLV2)
@@ -315,7 +315,7 @@ def metadata_audit() -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# §4, §5, Appendix M — experiments
+# §4, §5, Appendix A14 — experiments
 # --------------------------------------------------------------------------- #
 MISSING_RESULTS: list[str] = []      # experiment result files that are not on disk
 
@@ -566,7 +566,7 @@ SECTIONS = [
     Section("dataset", "records, models and benchmarks per source (3.1)", dataset_numbers, report_dataset, True),
     Section("coverage", "how often each setting is recorded (3.3, Figure 2, Table 7)",
             coverage_numbers, report_coverage, True),
-    Section("collisions_3_3", "pairs reported by several sources; OLv2 against the others (3.3, App. F)",
+    Section("collisions_3_3", "pairs reported by several sources; OLv2 against the others (3.3, App. A7)",
             collision_numbers, report_collisions),
     Section("arxiv_score_presence_4_1", "arXiv records that carry a score (3.2)",
             arxiv_score_presence, report_score_presence),
@@ -574,13 +574,13 @@ SECTIONS = [
             score_audit, report_score_audit),
     Section("harness_audit_4_2", "hand-checked harness names (3.2)", harness_audit, report_harness_audit),
     Section("metadata_audit", "hand-checked metadata values (3.2, Table 5)", metadata_audit, report_metadata_audit),
-    Section("factorial_grid", "the 312-run grid: effect of format, shots, temperature (4, App. M.1)",
+    Section("factorial_grid", "the 312-run grid: effect of format, shots, temperature (4, App. A14.1)",
             factorial_grid, report_factorial_grid),
-    Section("scoring_mode_e2", "Exp2: log-likelihood against generation on MMLU (App. M.4)",
+    Section("scoring_mode_e2", "Exp2: log-likelihood against generation on MMLU (App. A14.4)",
             scoring_mode_e2, report_scoring_mode),
-    Section("harness_version_e3", "Exp3: two lm-eval versions (App. M.5)",
+    Section("harness_version_e3", "Exp3: two lm-eval versions (App. A14.5)",
             harness_version_e3, report_harness_version),
-    Section("judge_sensitivity", "the same answers under four judge models (App. M.6)",
+    Section("judge_sensitivity", "the same answers under four judge models (App. A14.6)",
             judge_sensitivity, report_judge_sensitivity),
     Section("bbh_protocol", "the leaderboard's Gemma-2-9B BBH record and its re-run (5.1, 5.3)",
             bbh_protocol, report_bbh_protocol),

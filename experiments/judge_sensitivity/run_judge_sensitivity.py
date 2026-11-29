@@ -1,5 +1,5 @@
 """
-Judge-model sensitivity (Appendix M.6), four judges.
+Judge-model sensitivity (Appendix A14.6), four judges.
 
 Holds the evaluated responses FIXED and varies only the judge model, to isolate
 the effect of `judge_model` on benchmark scores and rankings. Motivated by the

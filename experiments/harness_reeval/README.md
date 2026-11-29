@@ -2,7 +2,7 @@
 
 Two things live here.
 
-**In the paper.** [`version_compare/`](version_compare/) is Exp3 (§5.3, Appendix M.5):
+**In the paper.** [`version_compare/`](version_compare/) is Exp3 (§5.3, Appendix A14.5):
 lm-evaluation-harness 0.4.3 against 0.4.11 on GSM8K. Its README explains how the runs
 are launched. `negative_control_version.jsonl` holds the first attempt at the same
 question, 48 GSM8K runs on a 200-problem subset.

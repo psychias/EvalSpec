@@ -6,7 +6,7 @@ appropriate replication unit for each:
   * Deterministic fixed-few-shot benchmarks (MMLU, GPQA) do not vary by seed, so they
     are powered by MODELS: 8 models x 1 seed = n=8 per format.
 
-Reports F, p (approx via F-dist survival), and eta^2 per benchmark, for comparison with the repeated-measures test of Appendix M.1.
+Reports F, p (approx via F-dist survival), and eta^2 per benchmark, for comparison with the repeated-measures test of Appendix A14.1.
 """
 import json
 import os

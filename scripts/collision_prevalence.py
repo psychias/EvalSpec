@@ -1,5 +1,5 @@
 """Corpus-wide cross-source collision prevalence (paper Section 3.3,
-"Cross-source verification is rare"; OLv2 gaps in App. F).
+"Cross-source verification is rare"; OLv2 gaps in App. A7).
 
 Reads data/aggregated/all_results.csv (the flattened union of all sources) and
 reports, over distinct model-benchmark pairs after name normalisation:
@@ -105,7 +105,7 @@ def prevalence(cells, small=1.0, large=5.0):
 
 
 def reference_gaps(cells, reference=OLV2):
-    """One source against the others, per benchmark (Section 3.3, App. F).
+    """One source against the others, per benchmark (Section 3.3, App. A7).
 
     Returns {benchmark: [median of the other sources - reference, one per model]}.
     The paper uses OLv2 as the reference: it scores by log-likelihood, so it should

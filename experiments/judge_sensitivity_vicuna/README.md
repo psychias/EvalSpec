@@ -1,6 +1,6 @@
 # Judge model on a second dataset
 
-Paper: Appendix M.6. The same five contestants and eight judges on the 80 questions of
+Paper: Appendix A14.6. The same five contestants and eight judges on the 80 questions of
 Vicuna-Bench.
 
     python experiments/judge_sensitivity_vicuna/run_judge_vicuna.py

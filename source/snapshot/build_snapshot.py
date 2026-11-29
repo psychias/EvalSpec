@@ -70,13 +70,13 @@ def document(eval_id, source, model, library, results, origin, tag, extra=None, 
 
 OLV2 = ("Open LLM Leaderboard v2", "HuggingFace", "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard")
 OLV2_SHOTS = {"IFEval": 0, "BBH": 3, "MATH Lvl 5": 4, "GPQA": 0, "MuSR": 0, "MMLU-Pro": 5}
-OLV2_METRIC = {"IFEval": "prompt_level_strict_acc", "GPQA": "acc_norm"}
+OLV2_METRIC = {"IFEval": "prompt_level_strict_acc", "BBH": "acc_norm", "GPQA": "acc_norm"}
 CSV = "experiments/harness_reeval/all_harness_pairs.csv in the code repository"
 OLV2_ROWS = [   # model id, {benchmark: (displayed, raw or None)}, uuid if the real file name is known, origin
     ("google/gemma-2-9b", {"IFEval": (20.4, 20.4), "BBH": (34.1, 53.77), "MATH Lvl 5": (13.44, 13.44), "GPQA": (10.51, 32.89),
                            "MuSR": (14.3, 44.61), "MMLU-Pro": (34.48, 41.03)}, None,
-     "Appendix E of the paper: the leaderboard's API row for google/gemma-2-9b, retrieved 2026-07-30"),
-    ("google/gemma-7b", {"BBH": (21.12, 43.62)}, None, "Section 5.1 and Appendix G of the paper"),
+     "Appendix A6 of the paper: the leaderboard's API row for google/gemma-2-9b, retrieved 2026-07-30"),
+    ("google/gemma-7b", {"BBH": (21.12, 43.62)}, None, "Section 5.1 and Appendix A8 of the paper"),
     ("google/gemma-2-2b", {"BBH": (11.76, 36.56)}, "75bba401-bec5-4285-9fd9-5f20c5547c85", "Section 5.1 of the paper"),
     ("TIGER-Lab/MAmmoTH2-7B-Plus", {"BBH": (18.93, 42.35)}, None, "Section 5.1 of the paper"),
     ("allenai/Llama-3.1-Tulu-3-70B-SFT", {"IFEval": (80.51, None), "BBH": (42.02, None), "GPQA": (12.64, None), "MuSR": (24.49, None),
@@ -157,13 +157,13 @@ PAPERS = {      # folder name in the datastore, title, arXiv id
 }
 PAPER_ROWS = [  # paper, model as the paper names it, developer, benchmark, score, metric, shots, own model?, uuid, note
     ("jamba", "Gemma-7B", "Google", "BBH", 55.10, None, None, False, "be0e2a07-3fa8-4ca2-9913-ca1ef4d430bc", "The paper's case study describes this score as chain-of-thought generation."),
-    ("recurrentgemma", "Gemma-7B", "Google", "BBH", 55.10, "exact_match", 3, True, "546463f1-f907-4f3d-b473-361a9272f45e", "The paper's case study describes this score as chain-of-thought generation."),
+    ("recurrentgemma", "Gemma-7B", "Google", "BBH", 55.10, "accuracy", None, True, "546463f1-f907-4f3d-b473-361a9272f45e", "The paper's case study describes this score as chain-of-thought generation."),
     ("mammoth2", "Gemma-7B", "Google", "BBH", 57.40, None, None, False, "9889a234-be7c-4bde-ac71-c0e34975f4d6", "The paper's case study describes this score as chain-of-thought generation."),
     ("instella", "Gemma-2-2B", "Google", "BBH", 40.80, None, None, False, "64693042-ed44-4da0-8307-fbaff0d0d5c5", "The paper's case study describes this score as chain-of-thought generation."),
     ("mammoth2", "MAmmoTH2-7B-Plus", "TIGER-Lab", "BBH", 63.10, None, None, True, "1e625eba-4e98-477a-b21e-e41f3df2d15f", "The paper's case study describes this score as chain-of-thought generation."),
     ("codellama", "Llama_2_Chat_7B", "Meta", "TruthfulQA", 57.04, None, 6, True, "e5f8bff6-1002-4ebf-8ca4-332ae1396242", "The paper's case study: scored by a GPT-3 based judge. The record has no field for the judge."),
-    ("olmo", "Llama-2-Chat-7B", "Meta", "TruthfulQA", 26.30, None, 0, False, "9831c296-bdf6-4c46-bdd0-9771ed963580", "The paper's case study: scored by a fine-tuned Llama-2-7B judge. The record has no field for the judge."),
-    ("reka", "Mistral_7B", "Mistral AI", "Belebele", 32.80, None, 0, False, "351d6ef2-f1be-4750-b72a-fb333bcb2dad", "The paper's case study: an average over 150 language variants. The record has no field for the language scope."),
+    ("olmo", "Llama-2-Chat-7B", "Meta", "TruthfulQA", 26.30, None, 6, False, "9831c296-bdf6-4c46-bdd0-9771ed963580", "The paper's case study: scored by a fine-tuned Llama-2-7B judge. The record has no field for the judge."),
+    ("reka", "Mistral_7B", "Mistral AI", "Belebele", 32.80, None, 0, False, "351d6ef2-f1be-4750-b72a-fb333bcb2dad", "The paper's case study: an average over the 150 languages listed in the Reka report. The record has no field for the language scope."),
     ("falcon2", "Mistral-7B", "Mistral AI", "Belebele", 79.42, None, 5, False, "6b60d80a-7b8c-4131-a7a0-986b87837e65", "The paper's case study: English only. The record has no field for the language scope."),
     ("falcon2", "Mistral-7B", "Mistral AI", "Belebele", 32.48, None, 0, False, None, "The paper's case study: English only, the same report's zero-shot score."),
     ("phi3", "Gemma-7B", "Google", "HellaSwag", 49.80, "accuracy", 5, False, "7407b6ae-a6bd-4fc4-a31e-96bfca859ab6", None),
@@ -182,7 +182,7 @@ def papers():
         doc = document(f"arxiv_html_llm/{model}/{arxiv}/{bench}/{'x' if shots is None else shots}_{score}",
                        ("arxiv_html_llm", "arXiv", "https://arxiv.org"), (model, model.replace("_", " "), developer), ("unknown", "unknown"),
                        [result(bench, score, metric=metric, shots=shots, details=details)],
-                       "Section 5 and Appendices G and H of the paper", "LLM-extracted",
+                       "Section 5 and Appendices A8 and A9 of the paper", "LLM-extracted",
                        extra={"paper_url": f"https://arxiv.org/abs/{arxiv}", "arxiv_id": arxiv, "paper_title": title,
                               "extraction_approach": "llm", "extractor_model": "anthropic/claude-haiku-4.5"},
                        relationship="first_party" if own else "third_party")
@@ -249,20 +249,20 @@ def controlled_runs():
         details = {"scoring_mode": "generation", "benchmark_variant": f"gsm8k, {fmt} prompt, first 200 problems", "random_seed": "[42, 123, 7]",
                    "provenance_url": REPO + "experiments/controlled_eval/5-shot-GSM8K"}
         run(f"e1/{fmt}", "Qwen/Qwen2.5-14B-Instruct", result("gsm8k", score, metric="exact_match", shots=5, details=details, temperature=0.0),
-            "Section 4 and Appendix M of the paper (experiment E1)")
+            "Section 4 and Appendix A14.3 of the paper (Exp1)")
     for model_id, mode, score, ts in E2:
         details = {"scoring_mode": mode, "benchmark_variant": "mmlu, plain prompt, full test set (14,042 items)", "random_seed": "42",
                    "provenance_url": REPO + "experiments/scoring_mode_eval"}
         if model_id.startswith("meta-llama") and mode == "log-likelihood":
             details["note"] = "Run on the NousResearch re-upload of the same weights; the meta-llama repository is gated."
         run(f"e2/{mode}", model_id, result("mmlu", score, shots=5, details=details, ts=ts, temperature=0.0),
-            "experiments/scoring_mode_eval/scoring_mode_results.jsonl in the code repository (experiment E2)")
+            "experiments/scoring_mode_eval/scoring_mode_results.jsonl in the code repository (Exp2)")
     for model_id, seed, old, new in E3:
         for version, score in (("0.4.3", old), ("0.4.11", new)):
             details = {"scoring_mode": "generation", "benchmark_variant": "gsm8k, full test set, hf backend", "random_seed": str(seed),
                        "provenance_url": REPO + "experiments/harness_reeval/version_compare"}
             run(f"e3/{version}/{seed}", model_id, result("gsm8k", score, metric="exact_match,strict-match", shots=5, details=details),
-                "experiments/harness_reeval/version_compare/version_pairs.csv and the README of the code repository (experiment E3)",
+                "experiments/harness_reeval/version_compare/version_pairs.csv and the README of the code repository (Exp3)",
                 library=("lm-evaluation-harness", version))
     details = {"scoring_mode": "log-likelihood", "benchmark_variant": "leaderboard_bbh",
                "provenance_url": REPO + "experiments/bbh_protocol/sealion_provenance",

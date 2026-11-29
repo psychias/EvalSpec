@@ -21,12 +21,12 @@ sample was assembled.
 
 | Folder | Records | Track | Origin |
 |---|---|---|---|
-| `open_llm_leaderboard_v2/` | 20 | predicted | Section 5.1 and Appendices E and G of the paper; `experiments/harness_reeval/all_harness_pairs.csv` |
+| `open_llm_leaderboard_v2/` | 20 | predicted | Section 5.1 and Appendices A6 and A8 of the paper; `experiments/harness_reeval/all_harness_pairs.csv` |
 | `hf_model_card/` | 16 | predicted | `experiments/harness_reeval/all_harness_pairs.csv`; `experiments/evalspec_worked_example/records` |
 | `evalplus/` | 5 | predicted | `experiments/harness_reeval/all_harness_pairs.csv` |
 | `papers_with_code/` | 1 | predicted | `experiments/harness_reeval/all_harness_pairs.csv` |
-| `archiv_paper_extraction/` | 16 | predicted | Section 5 and Appendices G and H of the paper (results read from papers by a language model) |
-| `evalspec_controlled_runs/` | 64 | author-reported | the paper's own experiments: prompt format and temperature (E1), scoring mode (E2), harness version (E3), the model grid, the judge panel, and the re-run of Gemma-2-9B on BBH |
+| `archiv_paper_extraction/` | 16 | predicted | Section 5 and Appendices A8 and A9 of the paper (results read from papers by a language model) |
+| `evalspec_controlled_runs/` | 64 | author-reported | the paper's own experiments: prompt format (Exp1), scoring mode (Exp2), harness version (Exp3), the model grid, the judge panel, and the re-run of Gemma-2-9B on BBH |
 
 The 64 author-reported records are the authors' own controlled runs, written as
 EvalSpec records. They are the only records in the sample with first-hand fields, and

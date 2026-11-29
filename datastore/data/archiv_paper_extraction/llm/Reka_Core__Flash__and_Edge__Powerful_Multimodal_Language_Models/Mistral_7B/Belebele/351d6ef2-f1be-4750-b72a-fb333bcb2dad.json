@@ -10,7 +10,7 @@
     "evaluator_relationship": "third_party",
     "additional_details": {
       "evidence_source": "LLM-extracted",
-      "sample_origin": "Section 5 and Appendices G and H of the paper",
+      "sample_origin": "Section 5 and Appendices A8 and A9 of the paper",
       "paper_url": "https://arxiv.org/abs/2404.12387",
       "arxiv_id": "2404.12387",
       "paper_title": "Reka Core, Flash, and Edge: A Series of Powerful Multimodal Language Models",
@@ -52,7 +52,7 @@
         },
         "additional_details": {
           "source": "arxiv_html_llm",
-          "note": "The paper's case study: an average over 150 language variants. The record has no field for the language scope."
+          "note": "The paper's case study: an average over the 150 languages listed in the Reka report. The record has no field for the language scope."
         }
       }
     }

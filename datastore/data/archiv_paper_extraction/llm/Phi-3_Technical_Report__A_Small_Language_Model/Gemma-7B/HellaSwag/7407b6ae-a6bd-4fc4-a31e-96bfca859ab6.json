@@ -10,7 +10,7 @@
     "evaluator_relationship": "third_party",
     "additional_details": {
       "evidence_source": "LLM-extracted",
-      "sample_origin": "Section 5 and Appendices G and H of the paper",
+      "sample_origin": "Section 5 and Appendices A8 and A9 of the paper",
       "paper_url": "https://arxiv.org/abs/2404.14219",
       "arxiv_id": "2404.14219",
       "paper_title": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone",

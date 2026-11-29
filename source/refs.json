@@ -169,7 +169,7 @@
  },
  {
   "key": "kydlicek2025mathverify",
-  "authors": "Hynek Kydlicek",
+  "authors": "Hynek Kydlíček et al.",
   "title": "Fixing Open LLM Leaderboard with Math-Verify",
   "venue": "Hugging Face blog",
   "year": "2025",

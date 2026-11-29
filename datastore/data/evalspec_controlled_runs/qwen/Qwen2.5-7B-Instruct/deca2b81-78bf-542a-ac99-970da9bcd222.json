@@ -10,7 +10,7 @@
     "evaluator_relationship": "third_party",
     "additional_details": {
       "evidence_source": "source-reported",
-      "sample_origin": "experiments/harness_reeval/version_compare/version_pairs.csv and the README of the code repository (experiment E3)"
+      "sample_origin": "experiments/harness_reeval/version_compare/version_pairs.csv and the README of the code repository (Exp3)"
     }
   },
   "eval_library": {

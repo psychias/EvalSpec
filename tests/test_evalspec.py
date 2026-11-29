@@ -64,7 +64,9 @@ class Examples(unittest.TestCase):
         self.assertTrue(any("benchmark_id" == w["field"] for w in r["warnings"]))   # 'benchmark' is the old key
 
     def test_hook_hash_matches_paper_figure(self):
-        self.assertTrue(E.prompt_hash("Q: {{question}}\nA:").startswith("sha256:870"))
+        # the GSM8K template of lm-evaluation-harness; the paper prints the hash as sha256:4c78...
+        self.assertTrue(E.prompt_hash("Question: {{question}}\nAnswer:").startswith("sha256:4c78"))
+        self.assertEqual(example("hook-output.json")["prompt_template_hash"], E.prompt_hash("Question: {{question}}\nAnswer:"))
 
 
 class FieldRules(unittest.TestCase):

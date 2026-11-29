@@ -4,7 +4,7 @@
   <section class="es-hero">
     <div>
       <h1>A benchmark score means little without the procedure that produced it.</h1>
-      <p class="es-lead">EvalSpec is a minimum reporting standard for LLM evaluation results. It names the fields a published score has to carry so that a reader can tell what was measured: 13 Required, 5 Recommended and 3 Full. EvalSpec is an extended version of the <a href="{{eee_url}}">Every Eval Ever</a> (EEE) schema.</p>
+      <p class="es-lead">EvalSpec is a minimum reporting specification for LLM evaluation results. It names the fields a published score has to carry so that a reader can tell what was measured: 13 Required, 5 Recommended and 3 Full. EvalSpec is an extended version of the <a href="{{eee_url}}">Every Eval Ever</a> (EEE) schema.</p>
       <form class="es-lookup" action="model.html" method="get" role="search" aria-label="Evaluation reports for a model" data-lookup>
         <label class="es-label" for="lookup">Find the evaluation reports for a model</label>
         <div class="es-lookup-row">
@@ -25,7 +25,7 @@
 
   <section class="es-section">
     <h2>What the paper found</h2>
-    <p class="es-prose">We harmonized 46,559 published evaluation records from 12 sources, covering 7,398 models and 1,954 benchmarks, and audited what each record says about how its score was produced. The <a href="article.html">article</a> goes through the evidence with interactive figures.</p>
+    <p class="es-prose">We harmonized 46,559 published evaluation records from 12 sources, covering 7,398 models and 1,954 benchmarks, and audited what each record says about how its score was produced. The <a href="article.html">article</a> gives a short overview of the findings; the paper contains the full analysis.</p>
     <div class="es-findings">
       <div class="es-finding">
         <div class="es-scale" role="img" aria-label="291 of 41,999 pairs, drawn to scale"><i style="width:0.69%;background:var(--blue-2)"></i><i style="flex:1;background:var(--track)"></i></div>
@@ -47,7 +47,7 @@
 
   <section class="es-section">
     <h2>The fields</h2>
-    <p class="es-prose">Most EvalSpec fields name a place that already exists in an EEE record and make it mandatory. The ones EEE has no slot for, such as <code>scoring_mode</code>, are added. The <a href="spec.html">Spec</a> page gives types, rules, the JSON Schema and worked examples.</p>
+    <p class="es-prose">Most EvalSpec fields name a place that already exists in an EEE record and make it mandatory. Only <code>scoring_mode</code> is added, because no EEE path carries it. The <a href="spec.html">Spec</a> page gives types, rules, the JSON Schema and worked examples.</p>
     {{tier_columns}}
   </section>
 

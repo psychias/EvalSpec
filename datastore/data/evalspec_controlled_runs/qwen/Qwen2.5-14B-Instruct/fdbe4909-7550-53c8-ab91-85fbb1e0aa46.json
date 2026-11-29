@@ -10,7 +10,7 @@
     "evaluator_relationship": "third_party",
     "additional_details": {
       "evidence_source": "source-reported",
-      "sample_origin": "experiments/scoring_mode_eval/scoring_mode_results.jsonl in the code repository (experiment E2)"
+      "sample_origin": "experiments/scoring_mode_eval/scoring_mode_results.jsonl in the code repository (Exp2)"
     }
   },
   "eval_library": {

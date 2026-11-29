@@ -24,7 +24,8 @@ dataset. This site is built around the standard. The article is one of its eight
 ## What did not change
 
 - The article's text, figures, footnotes and references. Three short sentences were added
-  that point to the Spec, Registry and Data pages; nothing else was reworded.
+  that point to the Spec, Registry and Data pages; nothing else was reworded. (The article
+  was later shortened to an overview of the paper; see the last section.)
 - The article's script and styles, apart from the top bar and footer, which are now the
   site's own, and the typeface.
 - The six tables behind the article's figures.
@@ -39,3 +40,33 @@ dataset. This site is built around the standard. The article is one of its eight
 - `source/article.src.html` is `source/pages/article.src.html`, and holds the body of the
   article only; the frame of the page comes from the build.
 - The dates and links that were marked `EDIT` in the old page are settings in `config.json`.
+
+## Synchronized with the final paper (November 2026)
+
+The site was brought in line with the camera-ready version of the paper. The methodology,
+the validator rules, the registry data and the build were not changed; the registry pages
+keep the records of the build of 20 November 2026.
+
+- **Title and authors.** The title is "LLM Evaluation Discrepancies and How to Prevent Them"
+  everywhere (pages, citation, BibTeX, `fields.json`, the article's preview image).
+  Affiliations follow the paper: Hanna Hubarava, University of Bern, Department of Clinical
+  Research; Pius von Däniken, University of Zurich and Zurich University of Applied Sciences.
+- **Wording.** EvalSpec is called a minimum reporting *specification*, as in the paper,
+  instead of a standard (tagline, home page, preview image).
+- **Article.** Shortened from the long interactive article to an overview of the paper: the
+  opening example (Figure 1), four findings, EvalSpec and the limitations. It keeps the
+  coverage and overlap figures, which the Statistics page also shows; the other figures are
+  in the paper. Captions follow the paper, and the references are those the overview cites.
+- **Paper references.** Appendices are numbered as in the paper (A1 to A14): the field set
+  is in Appendix A11, no longer "Appendix J". Experiments are called Exp1, Exp2 and Exp3.
+- **Field descriptions.** The descriptions in `spec/fields.json` and
+  `data/paper/evalspec_fields.json` are those of Table 2 (for example `scoring_mode`: "One
+  of log-likelihood, generation, preference, or execution").
+- **Hook example.** `spec/examples/hook-output.json` is the record printed in the paper
+  (Figure 9): the factorial-grid run of 19 April 2026, with the prompt hash of the GSM8K
+  template, `sha256:4c78…`, written in full. The Spec page no longer says that the paper's
+  example writes `eval_timestamp`.
+- **Bundled sample.** Paper references updated, and three values aligned with the record
+  tables of the paper: both TruthfulQA records are six-shot (Table 14); the RecurrentGemma
+  BBH record states no shot count and reports `accuracy`, the leaderboard's BBH records
+  `acc_norm` (Table 11).

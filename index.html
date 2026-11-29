@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EvalSpec: a minimum reporting standard for LLM evaluation results</title>
+<title>EvalSpec: a minimum reporting specification for LLM evaluation results</title>
 <meta name="description" content="EvalSpec names the 21 fields a published benchmark score has to carry so that a reader can tell what was measured. Look up the evaluation reports for a model, check a record, or submit your own.">
 <link rel="canonical" href="https://psychias.github.io/EvalSpec/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="EvalSpec: a minimum reporting standard for LLM evaluation results">
+<meta property="og:title" content="EvalSpec: a minimum reporting specification for LLM evaluation results">
 <meta property="og:description" content="EvalSpec names the 21 fields a published benchmark score has to carry so that a reader can tell what was measured. Look up the evaluation reports for a model, check a record, or submit your own.">
 <meta property="og:url" content="https://psychias.github.io/EvalSpec/">
 <meta property="og:image" content="https://psychias.github.io/EvalSpec/assets/img/og-site.png">
@@ -34,7 +34,7 @@
   <section class="es-hero">
     <div>
       <h1>A benchmark score means little without the procedure that produced it.</h1>
-      <p class="es-lead">EvalSpec is a minimum reporting standard for LLM evaluation results. It names the fields a published score has to carry so that a reader can tell what was measured: 13 Required, 5 Recommended and 3 Full. EvalSpec is an extended version of the <a href="https://evalevalai.com/infrastructure/2026/02/17/everyevalever-launch/">Every Eval Ever</a> (EEE) schema.</p>
+      <p class="es-lead">EvalSpec is a minimum reporting specification for LLM evaluation results. It names the fields a published score has to carry so that a reader can tell what was measured: 13 Required, 5 Recommended and 3 Full. EvalSpec is an extended version of the <a href="https://evalevalai.com/infrastructure/2026/02/17/everyevalever-launch/">Every Eval Ever</a> (EEE) schema.</p>
       <form class="es-lookup" action="model.html" method="get" role="search" aria-label="Evaluation reports for a model" data-lookup>
         <label class="es-label" for="lookup">Find the evaluation reports for a model</label>
         <div class="es-lookup-row">
@@ -55,7 +55,7 @@
 
   <section class="es-section">
     <h2>What the paper found</h2>
-    <p class="es-prose">We harmonized 46,559 published evaluation records from 12 sources, covering 7,398 models and 1,954 benchmarks, and audited what each record says about how its score was produced. The <a href="article.html">article</a> goes through the evidence with interactive figures.</p>
+    <p class="es-prose">We harmonized 46,559 published evaluation records from 12 sources, covering 7,398 models and 1,954 benchmarks, and audited what each record says about how its score was produced. The <a href="article.html">article</a> gives a short overview of the findings; the paper contains the full analysis.</p>
     <div class="es-findings">
       <div class="es-finding">
         <div class="es-scale" role="img" aria-label="291 of 41,999 pairs, drawn to scale"><i style="width:0.69%;background:var(--blue-2)"></i><i style="flex:1;background:var(--track)"></i></div>
@@ -77,7 +77,7 @@
 
   <section class="es-section">
     <h2>The fields</h2>
-    <p class="es-prose">Most EvalSpec fields name a place that already exists in an EEE record and make it mandatory. The ones EEE has no slot for, such as <code>scoring_mode</code>, are added. The <a href="spec.html">Spec</a> page gives types, rules, the JSON Schema and worked examples.</p>
+    <p class="es-prose">Most EvalSpec fields name a place that already exists in an EEE record and make it mandatory. Only <code>scoring_mode</code> is added, because no EEE path carries it. The <a href="spec.html">Spec</a> page gives types, rules, the JSON Schema and worked examples.</p>
     <div class="es-tiers"><div><h3>Required <span class="es-small">13 fields</span></h3><p>Lets a reader decide whether two scores were produced under the same regime.</p><ul><li>model_id</li><li>benchmark_id</li><li>scoring_mode</li><li>harness_name</li><li>harness_version</li><li>n_shot</li><li>benchmark_variant</li><li>judge_model</li><li>evaluation_timestamp</li><li>prompt_template_hash</li><li>answer_parser_version<small>when scoring_mode is generation</small></li><li>judge_prompt_hash<small>when a judge produces the score</small></li><li>judge_score_rule<small>when a judge produces the score</small></li></ul></div><div><h3>Recommended <span class="es-small">5 fields</span></h3><p>Adds what is needed to re-run the evaluation.</p><ul><li>temperature</li><li>top_p</li><li>quantization</li><li>hardware</li><li>random_seed</li></ul></div><div><h3>Full <span class="es-small">3 fields</span></h3><p>Adds what is needed to audit the evaluation.</p><ul><li>provenance_url</li><li>contamination_check</li><li>compute_hours</li></ul></div></div>
   </section>
 
@@ -115,14 +115,14 @@
     <h2>The paper</h2>
     <div class="es-cite">
       <div>
-        <h3>LLM Evaluation Discrepancies And How To Prevent Them</h3>
-        <ul class="es-authors"><li><a href="https://openreview.net/profile?id=~Stylianos_Psychias1">Stylianos Psychias</a> <small>University of Zurich</small></li><li><a href="https://openreview.net/profile?id=~Hanna_Hubarava1">Hanna Hubarava</a> <small>University of Bern</small></li><li><a href="https://openreview.net/profile?id=~Juri_Opitz2">Juri Opitz</a> <small>University of Zurich</small></li><li><a href="https://openreview.net/profile?id=~Pius_von_D%C3%A4niken1">Pius von Däniken</a> <small>University of Zurich</small></li><li><a href="https://openreview.net/profile?id=~Andrianos_Michail1">Andrianos Michail</a> <small>University of Zurich</small></li></ul>
+        <h3>LLM Evaluation Discrepancies and How to Prevent Them</h3>
+        <ul class="es-authors"><li><a href="https://openreview.net/profile?id=~Stylianos_Psychias1">Stylianos Psychias</a> <small>University of Zurich</small></li><li><a href="https://openreview.net/profile?id=~Hanna_Hubarava1">Hanna Hubarava</a> <small>University of Bern, Department of Clinical Research</small></li><li><a href="https://openreview.net/profile?id=~Juri_Opitz2">Juri Opitz</a> <small>University of Zurich</small></li><li><a href="https://openreview.net/profile?id=~Pius_von_D%C3%A4niken1">Pius von Däniken</a> <small>University of Zurich; Zurich University of Applied Sciences</small></li><li><a href="https://openreview.net/profile?id=~Andrianos_Michail1">Andrianos Michail</a> <small>University of Zurich</small></li></ul>
         <p>Findings of EACL 2027. Accepted, to appear.</p>
         <p class="es-actions"><span class="es-pending" title="The link will be added when the paper is online">Paper (link pending)</span> <a class="es-btn is-plain" href="article.html">Read the article</a> <a class="es-btn is-plain" href="https://github.com/psychias/EvalSpec">Code</a></p>
       </div>
       <div>
         <pre id="bibtex" tabindex="0" aria-label="BibTeX citation">@inproceedings{psychias2027discrepancies,
-  title     = {{LLM} Evaluation Discrepancies And How To Prevent Them},
+  title     = {{LLM} Evaluation Discrepancies and How to Prevent Them},
   author    = {Psychias, Stylianos and Hubarava, Hanna and Opitz, Juri and von D{\&quot;a}niken, Pius and Michail, Andrianos},
   booktitle = {Findings of the Association for Computational Linguistics: EACL 2027},
   year      = {2027},
@@ -140,12 +140,12 @@
   <div class="es-foot-in">
     <div>
       <p><b>EvalSpec 1.0</b></p>
-      <p>A minimum reporting standard for LLM evaluation results, proposed in "LLM Evaluation Discrepancies And How To Prevent Them" (Findings of EACL 2027).</p>
+      <p>A minimum reporting specification for LLM evaluation results, proposed in "LLM Evaluation Discrepancies and How to Prevent Them" (Findings of EACL 2027).</p>
       <p>Built on 20 November 2026 from 45,705 records. No tracking, no external requests.</p>
     </div>
     <ul>
       <li><span class="es-pending" title="The link will be added when the paper is online">Paper (link pending)</span></li>
-      <li><a href="article.html">Interactive article</a></li>
+      <li><a href="article.html">Article</a></li>
       <li><a href="https://github.com/psychias/EvalSpec">Code</a></li>
       <li><a href="https://huggingface.co/datasets/Psychias/EvalSpec_Dataset">EvalSpec datastore</a></li>
     </ul>
@@ -157,7 +157,7 @@
     </ul>
   </div>
 </footer>
-<script src="data/spec.js?v=be4636aa" defer></script>
+<script src="data/spec.js?v=838b088f" defer></script>
 <script src="assets/js/site.js?v=388bdc60" defer></script>
 <script src="assets/js/home.js?v=4133fe35" defer></script>
 </body>

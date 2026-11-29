@@ -178,7 +178,7 @@ def frame(cfg: dict, meta: dict, page: str, title: str, description: str, body: 
     </div>
     <ul>
       <li>{blocks.paper_link(cfg)}</li>
-      <li><a href="article.html">Interactive article</a></li>
+      <li><a href="article.html">Article</a></li>
       <li><a href="{esc(links["code"])}">Code</a></li>
       <li><a href="{esc(meta["datastore"]["url"])}">{esc(meta["datastore"]["name"])} datastore</a></li>
     </ul>
@@ -375,12 +375,14 @@ def data_page(cfg, reg, meta, base):
          "The extraction and analysis pipeline, and the logs of the controlled experiments on prompt format, temperature, scoring mode, "
          "harness version and judges.",
          f"{code} (code)<br>{data} (records)", [("Code repository", links["code"])]),
-        ("Tables behind the article", "",
-         "The numbers drawn in the figures of the interactive article.",
+        ("Tables from the paper", "",
+         "Numbers from the paper's tables and figures that this site draws: the sources and their metadata coverage (Table 1, "
+         "Figure 2, Appendix A5), the case-study scores (Sections 4 and 5), score changes between single settings (Figure 4), "
+         "judge ratings (Appendix A14.6) and the EvalSpec fields (Table 2).",
          data, [(n, f"data/paper/{n}") for n in ("case_studies.csv", "coverage.csv", "sources.csv", "single_setting_change.csv",
                                                   "judge_sensitivity.csv", "evalspec_fields.json")]),
         ("The paper", "", f'{esc(cfg["paper"]["title"])}. {esc(cfg["paper"]["venue"])}. {esc(cfg["paper"]["status"])}.', "",
-         [(blocks.paper_link(cfg), ""), ("Interactive article", "article.html")]),
+         [(blocks.paper_link(cfg), ""), ("Article: an overview of the paper", "article.html")]),
     ]
     path, shortened = example_file(reg)
     doc = example_doc(meta["root"] / path, reg)
@@ -482,8 +484,9 @@ def build(datastore: pathlib.Path | None, today: datetime.date) -> dict:
          "The EvalSpec datastore, the paper's corpus, the specification files, the validator, the code and the experiment records.",
          [], [], None, ""),
         ("article.html", "article.src.html", article, paper["title"],
-         "An interactive article. The same model on the same benchmark is published at 34.10 by a leaderboard and at 68.20 by its developers. "
-         "What goes into a benchmark score, what 46,559 published records keep of it, and which fields a published result would need to carry.",
+         "A short overview of the paper. The same model on the same benchmark is published at 34.10 by a leaderboard and at 68.20 by its "
+         "developers. What 46,559 published records retain of how their scores were produced, which evaluation choices matter most, "
+         "and the fields a published result needs to carry.",
          ["assets/js/article.js"], ["assets/css/article.css"], None, scholar_tags(cfg)),
     ]
     for page, template, values, title, description, scripts, styles, current, head in pages:

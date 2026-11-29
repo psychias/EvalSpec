@@ -10,7 +10,7 @@
     "evaluator_relationship": "third_party",
     "additional_details": {
       "evidence_source": "LLM-extracted",
-      "sample_origin": "Section 5 and Appendices G and H of the paper",
+      "sample_origin": "Section 5 and Appendices A8 and A9 of the paper",
       "paper_url": "https://arxiv.org/abs/2504.05747",
       "arxiv_id": "2504.05747",
       "paper_title": "SEA-LION: Southeast Asian Languages in One Network",

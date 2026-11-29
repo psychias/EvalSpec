@@ -1,12 +1,12 @@
 # EvalSpec site
 
-The public site for EvalSpec, the minimum reporting standard for LLM evaluation results
-proposed in "LLM Evaluation Discrepancies And How To Prevent Them" (Findings of EACL 2027).
+The public site for EvalSpec, the minimum reporting specification for LLM evaluation results
+proposed in "LLM Evaluation Discrepancies and How to Prevent Them" (Findings of EACL 2027).
 
 The site holds the specification, a registry of the records in the EvalSpec datastore,
 a page that writes and checks records for submission, statistics, the data releases and
-the interactive article. It is static: plain files, no server-side code, no tracking and
-no request to any other site.
+a short article that gives an overview of the paper. It is static: plain files, no
+server-side code, no tracking and no request to any other site.
 
 ## Look at it
 
@@ -25,7 +25,7 @@ Open `index.html` in a browser. Or serve the folder:
 | `submit.html` | Write a record, check it in the browser, convert it into a datastore file, open a pull request |
 | `statistics.html` | Counts recomputed from the datastore at each build, and the frozen figures of the paper's corpus |
 | `data.html` | Every release in one place, and how to rebuild the site |
-| `article.html` | The interactive article (the previous site), unchanged in content |
+| `article.html` | A short overview of the paper: the opening example, the main findings, EvalSpec and the limitations |
 
 ## Build
 
@@ -116,7 +116,7 @@ Neither workflow has been run: they were written without access to GitHub Action
 
     config.json                 settings
     index.html, registry.html … the built pages (written by the build)
-    data/                       what the pages load (written by the build); data/paper/ holds the article's tables
+    data/                       what the pages load (written by the build); data/paper/ holds tables from the paper
     spec/fields.json            the 21 fields: tier, type, rule, EEE path. Validators, form, tables and schema follow it
     spec/examples/              worked examples
     tools/evalspec.py           the validator and converter (command line, no dependencies)
@@ -177,9 +177,10 @@ drawn in the browser against the board computed by the build, on the sample and 
 synthetic datastore; the new pages with axe-core (WCAG 2.1 A and AA rules, no finding);
 HTML parsing of every page.
 
-Not checked: the two workflows and the pull-request steps on Hugging Face. The
-article keeps eight accessibility findings it already had (for example `dt` and `dd`
-outside a `dl` in one figure, and a faint footnote back-link); its markup was left as it is.
+Not checked: the two workflows and the pull-request steps on Hugging Face. Since the
+article was shortened (see `CHANGES.md`), axe-core finds three items on it, all in markup
+kept from the earlier version: one box of the opening figure whose accessible name does not
+contain its visible text, and the two faint footnote back-links.
 
 ## Credits
 

@@ -21,7 +21,7 @@ def paths():
         ('s1', 4.5, ya, 1.6, ['log-likelihood'], '1'), ('s2', 4.5, yb, 1.6, ['CoT generation'], '2 3'),
         ('h1', 7.5, ya, 1.7, ['lm-eval, OLv2 fork'], '1'), ('h2', 7.5, yb, 1.7, ["the model's own", 'pipeline'], '2 3'),
         ('n1', 9.9, ya, 0.75, ['3-shot'], '1'), ('n2', 9.9, yb, 0.75, ['3-shot'], '2'), ('n3', 9.9, yc, 0.75, ['0-shot'], '3'),
-        ('v1', 12.3, ya, 1.6, ['leaderboard-', 'normalised'], '1'), ('v2', 12.3, yb, 1.6, ['raw'], '2 3')]
+        ('v1', 12.3, ya, 1.6, ['leaderboard-', 'normalized'], '1'), ('v2', 12.3, yb, 1.6, ['raw'], '2 3')]
     ribs = [  # x1, y1, x2, y2, paths
         (2.5, ya, 3.5, ya, '1'), (2.5, ya, 3.5, yb, '2 3'),
         (5.5, ya, 6.4, ya, '1'), (5.5, yb, 6.4, yb, '2 3'),
@@ -31,7 +31,7 @@ def paths():
     scores = [(1, ya, '34.10'), (2, yb, '68.20'), (3, yc, '69.00')]
     out = [f'<svg viewBox="0 0 {W} {H}" role="group" aria-labelledby="paths-title paths-desc">',
            '<title id="paths-title">One cell, two protocols: three published scores for Gemma-2-9B on BBH</title>',
-           '<desc id="paths-desc">The Open LLM Leaderboard v2 publishes 34.10: log-likelihood scoring, a fork of lm-eval, 3-shot, leaderboard-normalised. The Gemma 2 report publishes 68.20 and the Gemma 3 report 69.00: chain-of-thought generation, the model\'s own pipeline, 3-shot and 0-shot, raw scale. No source records scoring mode, harness, shot count or score scale as a field; a reader sees only the published number.</desc>']
+           '<desc id="paths-desc">The Open LLM Leaderboard v2 publishes 34.10: log-likelihood scoring, a fork of lm-eval, 3-shot, leaderboard-normalized. The Gemma 2 report publishes 68.20 and the Gemma 3 report 69.00: chain-of-thought generation, the model\'s own pipeline, 3-shot and 0-shot, raw scale. No source records scoring mode, harness, shot count or score scale as a field; a reader sees only the published number.</desc>']
     for x, t in heads:
         out.append(f'<text class="hdr" x="{X(x)}" y="{Y(0.05) + 4}" text-anchor="middle">{e(t)}</text>')
     for x1, y1, x2, y2, ps in ribs:
@@ -66,7 +66,7 @@ def paths():
     out.append(f'<text class="blab red" x="{X(8.8)}" y="{ay - 7}" text-anchor="middle">34.10 vs. 68.20 is a 34.1 pp gap, and no field recovers which path produced it</text>')
     out.append('</svg>')
     cards = ''.join(f'<li><b class="{c}">{val}</b> {e(who)}<span>{e(d)}</span></li>' for val, who, c, d in [
-        ('34.10', 'OLv2', 'blue', 'log-likelihood; lm-eval, OLv2 fork; 3-shot; leaderboard-normalised'),
+        ('34.10', 'OLv2', 'blue', 'log-likelihood; lm-eval, OLv2 fork; 3-shot; leaderboard-normalized'),
         ('68.20', "the model's reports", 'gold', "CoT generation; the model's own pipeline; 3-shot; raw"),
         ('69.00', "the model's reports", 'gold', "CoT generation; the model's own pipeline; 0-shot; raw")])
     return '<div class="paths-wide">' + '\n'.join(out) + '</div>\n<ul class="paths-narrow">' + cards + '</ul>'
@@ -160,7 +160,7 @@ def grid():
     src = [('Open LLM Leaderboard v2', '26,790', [100, ('att', 100), 83.3, 0, 0]), ('AlpacaEval 2', '446', [100, 0, 0, 0, 0]),
            ('BFCL', '327', [100, 0, 0, 0, 0]), ('BigCodeBench', '280', [100, 0, 0, 0, 0]), ('Chatbot Arena', '218', [0, 0, 0, 0, 0]),
            ('EvalPlus', '214', [100, 0, 0, 0, 0]), ('Hugging Face model cards', '207', [5.8, 0, 0, 0, 0]), ('WildBench', '122', [0, 0, 0, 0, 0]),
-           ('SWE-Bench', '117', [100, 0, 0, 0, 0]), ('MT-Bench', '34', [0, 0, 0, 0, 0])]
+           ('SWE-bench', '117', [100, 0, 0, 0, 0]), ('MT-Bench', '34', [0, 0, 0, 0, 0])]
 
     def sq(v):
         if isinstance(v, tuple): return '<span class="sq att">100</span>'

@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.1",
-  "evaluation_id": "arxiv_html_llm/Gemma-7B/2404.07839/BBH/3_55.1",
+  "evaluation_id": "arxiv_html_llm/Gemma-7B/2404.07839/BBH/x_55.1",
   "retrieved_timestamp": "1794873600",
   "source_metadata": {
     "source_name": "arxiv_html_llm",
@@ -10,7 +10,7 @@
     "evaluator_relationship": "first_party",
     "additional_details": {
       "evidence_source": "LLM-extracted",
-      "sample_origin": "Section 5 and Appendices G and H of the paper",
+      "sample_origin": "Section 5 and Appendices A8 and A9 of the paper",
       "paper_url": "https://arxiv.org/abs/2404.07839",
       "arxiv_id": "2404.07839",
       "paper_title": "RecurrentGemma: Moving Past Transformers for Efficient Open LMs",
@@ -38,7 +38,7 @@
         ]
       },
       "metric_config": {
-        "metric_name": "exact_match",
+        "metric_name": "accuracy",
         "lower_is_better": false,
         "score_type": "continuous",
         "min_score": 0.0,
@@ -48,9 +48,7 @@
         "score": 55.1
       },
       "generation_config": {
-        "generation_args": {
-          "shots": 3
-        },
+        "generation_args": {},
         "additional_details": {
           "source": "arxiv_html_llm",
           "note": "The paper's case study describes this score as chain-of-thought generation."

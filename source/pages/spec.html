@@ -28,7 +28,7 @@
         <h2>Status</h2>
         <div class="es-status">
           <div><b>Version</b>{{spec_version}}</div>
-          <div><b>Defined in</b>Table 2 and Appendix J of the paper</div>
+          <div><b>Defined in</b>Table 2 and Appendix A11 of the paper</div>
           <div><b>Extends</b>Every Eval Ever {{eee_version}}, plus eight fields</div>
           <div><b>Machine-readable</b><a href="spec/fields.json">fields.json</a>, <a href="spec/evalspec-{{spec_version}}.schema.json">JSON Schema</a></div>
         </div>
@@ -44,7 +44,7 @@
           <li>Every EvalSpec record is a valid EEE file. A tool that reads EEE reads an EvalSpec record unchanged.</li>
           <li>Where EEE has a slot for a field, EvalSpec names that slot and makes it mandatory.</li>
           <li>Where EEE has none, the field is written as text in <code>generation_config.additional_details</code> of the result it describes. EEE reserves that object for further key and value pairs, so the file stays valid.</li>
-          <li><code>scoring_mode</code> is the field the paper adds in substance. Base EEE leaves the scoring mode implicit in the metric name at best, as in <code>acc_norm</code> against <code>exact_match</code>.</li>
+          <li><code>scoring_mode</code> is the field the paper adds in substance. Base EEE leaves the scoring mode implicit in the metric name at best, as in <code>acc_norm</code> against <code>accuracy</code>.</li>
         </ul>
         <p>The schema file the tools check against is <a href="spec/eee-{{eee_version}}-extended.schema.json">eee-{{eee_version}}-extended.schema.json</a>, copied from the paper's code repository.</p>
       </section>
@@ -180,10 +180,9 @@ The records are available at &lt;address&gt; and in the {{datastore_name}} datas
       <section id="versions">
         <h2>Versions and open questions</h2>
         <h3>1.0</h3>
-        <p>The field set of Table 2 of the paper, with the rules needed to check a record by machine. Relative to the examples printed in the paper, this version settles five details.</p>
+        <p>The field set of Table 2 of the paper, with the rules needed to check a record by machine. Relative to the examples printed in the paper, this version settles four details.</p>
         <ul>
           <li>The benchmark is named in <code>benchmark_id</code>. The released hook writes <code>benchmark</code>; the tools accept it and say so.</li>
-          <li>The run time is <code>evaluation_timestamp</code>, not <code>eval_timestamp</code>.</li>
           <li>Hashes are written in full: <code>sha256:</code> and 64 hexadecimal digits.</li>
           <li>The score's range travels with the score, so that 0.585 and 58.5 are told apart.</li>
           <li>Provenance is one tag per record with per-field overrides, in <code>evidence_source</code>.</li>

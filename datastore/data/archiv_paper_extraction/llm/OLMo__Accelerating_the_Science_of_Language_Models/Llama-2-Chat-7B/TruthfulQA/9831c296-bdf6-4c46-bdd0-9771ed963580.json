@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2.1",
-  "evaluation_id": "arxiv_html_llm/Llama-2-Chat-7B/2402.00838/TruthfulQA/0_26.3",
+  "evaluation_id": "arxiv_html_llm/Llama-2-Chat-7B/2402.00838/TruthfulQA/6_26.3",
   "retrieved_timestamp": "1794873600",
   "source_metadata": {
     "source_name": "arxiv_html_llm",
@@ -10,7 +10,7 @@
     "evaluator_relationship": "third_party",
     "additional_details": {
       "evidence_source": "LLM-extracted",
-      "sample_origin": "Section 5 and Appendices G and H of the paper",
+      "sample_origin": "Section 5 and Appendices A8 and A9 of the paper",
       "paper_url": "https://arxiv.org/abs/2402.00838",
       "arxiv_id": "2402.00838",
       "paper_title": "OLMo: Accelerating the Science of Language Models",
@@ -48,7 +48,7 @@
       },
       "generation_config": {
         "generation_args": {
-          "shots": 0
+          "shots": 6
         },
         "additional_details": {
           "source": "arxiv_html_llm",

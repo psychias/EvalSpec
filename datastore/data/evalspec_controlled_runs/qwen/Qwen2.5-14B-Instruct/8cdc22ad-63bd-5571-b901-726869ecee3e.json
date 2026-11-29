@@ -10,7 +10,7 @@
     "evaluator_relationship": "third_party",
     "additional_details": {
       "evidence_source": "source-reported",
-      "sample_origin": "Section 4 and Appendix M of the paper (experiment E1)"
+      "sample_origin": "Section 4 and Appendix A14.3 of the paper (Exp1)"
     }
   },
   "eval_library": {

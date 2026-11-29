@@ -35,7 +35,7 @@
             "preference",
             "execution"
           ],
-          "description": "E.g., log-likelihood, generation, preference, or execution"
+          "description": "One of log-likelihood, generation, preference, or execution"
         },
         {
           "enum": [
@@ -51,7 +51,7 @@
         {
           "type": "string",
           "minLength": 1,
-          "description": "Software or eval. framework used to run the benchmark"
+          "description": "Software or evaluation framework used to run the benchmark"
         },
         {
           "enum": [
@@ -177,7 +177,7 @@
         {
           "type": "string",
           "minLength": 1,
-          "description": "Answer-extractor or parser id and version"
+          "description": "Answer-extractor or parser identifier and version"
         },
         {
           "enum": [
@@ -193,7 +193,7 @@
         {
           "type": "string",
           "pattern": "^sha256:[0-9a-f]{64}$",
-          "description": "SHA-256 of the canonicalized judge prompt + rubric"
+          "description": "SHA-256 of the canonicalized judge prompt and rubric"
         },
         {
           "enum": [
@@ -209,7 +209,7 @@
         {
           "type": "string",
           "minLength": 1,
-          "description": "Procedure for converting judge response into score"
+          "description": "Procedure for converting the judge response into a score"
         },
         {
           "enum": [
@@ -316,7 +316,7 @@
         {
           "type": "string",
           "pattern": "^https?://\\S+$",
-          "description": "Link to raw outputs, log or eval. artifacts"
+          "description": "Link to raw outputs, logs, or evaluation artifacts"
         },
         {
           "enum": [

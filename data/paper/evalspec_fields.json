@@ -1,7 +1,7 @@
 {
   "name": "EvalSpec",
   "status": "proposal",
-  "source": "Table 2 of 'LLM Evaluation Discrepancies And How To Prevent Them'",
+  "source": "Table 2 of 'LLM Evaluation Discrepancies and How to Prevent Them'",
   "tiers": [
     {
       "tier": "Required",
@@ -16,8 +16,12 @@
           "description": "Benchmark name and release version"
         },
         {
+          "name": "benchmark_variant",
+          "description": "Sub-task or configuration key"
+        },
+        {
           "name": "scoring_mode",
-          "description": "One of: log-likelihood, generation, preference, execution"
+          "description": "One of log-likelihood, generation, preference, or execution"
         },
         {
           "name": "harness_name",
@@ -32,34 +36,30 @@
           "description": "Number of in-context examples"
         },
         {
-          "name": "benchmark_variant",
-          "description": "Sub-task or configuration key"
-        },
-        {
-          "name": "judge_model",
-          "description": "Scorer model (null if not applicable)"
+          "name": "prompt_template_hash",
+          "description": "SHA-256 of the fully rendered prompt (task template, system instruction, chat template)"
         },
         {
           "name": "evaluation_timestamp",
           "description": "Date and time at which the evaluation was run (ISO 8601)"
         },
         {
-          "name": "prompt_template_hash",
-          "description": "SHA-256 of the fully rendered prompt (task template, system instruction, chat template)"
+          "name": "judge_model",
+          "description": "Scorer model (null if not applicable)"
         },
         {
           "name": "answer_parser_version",
-          "description": "Answer-extractor or parser id and version",
+          "description": "Answer-extractor or parser identifier and version",
           "required_when": "generation-scored results"
         },
         {
           "name": "judge_prompt_hash",
-          "description": "SHA-256 of the canonicalized judge prompt + rubric",
+          "description": "SHA-256 of the canonicalized judge prompt and rubric",
           "required_when": "judge-scored results"
         },
         {
           "name": "judge_score_rule",
-          "description": "Procedure for converting judge response into score",
+          "description": "Procedure for converting the judge response into a score",
           "required_when": "judge-scored results"
         }
       ]
@@ -77,16 +77,16 @@
           "description": "Cumulative-probability threshold for nucleus sampling"
         },
         {
+          "name": "random_seed",
+          "description": "Random number generator seed"
+        },
+        {
           "name": "quantization",
           "description": "Weight-quantization method used for inference"
         },
         {
           "name": "hardware",
           "description": "GPU type and count"
-        },
-        {
-          "name": "random_seed",
-          "description": "Random number generator seed"
         }
       ]
     },
@@ -96,7 +96,7 @@
       "fields": [
         {
           "name": "provenance_url",
-          "description": "Link to raw outputs, log or evaluation artifacts"
+          "description": "Link to raw outputs, logs, or evaluation artifacts"
         },
         {
           "name": "contamination_check",

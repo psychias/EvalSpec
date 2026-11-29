@@ -77,16 +77,16 @@
 
   <section class="es-frozen" id="paper">
     <h2 style="margin-top:28px">The paper's corpus</h2>
-    <p class="es-prose">Frozen. These figures describe the 46,559 evaluation records analysed in the paper: ten leaderboards and structured repositories, 100 arXiv papers read by a language model, and Papers With Code. They are taken from the <a href="article.html#audit">article</a> and stay as they are when records are added to the datastore.</p>
+    <p class="es-prose">Frozen. These figures describe the 46,559 evaluation records analysed in the paper: ten leaderboards and structured repositories, 100 arXiv papers read by a language model, and Papers With Code. They are taken from the paper (Table 1, Figure 2, Section 3.3 and Appendix A5), are summarized in the <a href="article.html#audit">article</a>, and stay as they are when records are added to the datastore.</p>
     <div class="es-scroll">
     <table class="es-table">
       <thead><tr><th scope="col">Source</th><th scope="col" class="es-num">Records</th><th scope="col" class="es-num">Models</th><th scope="col" class="es-num">Benchmarks</th></tr></thead>
-      <tbody><tr><td>Open LLM Leaderboard v2</td><td class="es-num">26,790</td><td class="es-num">4,465</td><td class="es-num">6</td></tr><tr><td>AlpacaEval 2</td><td class="es-num">446</td><td class="es-num">223</td><td class="es-num">2</td></tr><tr><td>BFCL</td><td class="es-num">327</td><td class="es-num">109</td><td class="es-num">3</td></tr><tr><td>BigCodeBench</td><td class="es-num">280</td><td class="es-num">156</td><td class="es-num">2</td></tr><tr><td>Chatbot Arena</td><td class="es-num">218</td><td class="es-num">218</td><td class="es-num">1</td></tr><tr><td>EvalPlus</td><td class="es-num">214</td><td class="es-num">125</td><td class="es-num">2</td></tr><tr><td>HF Model Card</td><td class="es-num">207</td><td class="es-num">11</td><td class="es-num">156</td></tr><tr><td>WildBench</td><td class="es-num">122</td><td class="es-num">61</td><td class="es-num">2</td></tr><tr><td>SWE-Bench</td><td class="es-num">117</td><td class="es-num">117</td><td class="es-num">1</td></tr><tr><td>MT-Bench</td><td class="es-num">34</td><td class="es-num">34</td><td class="es-num">1</td></tr><tr><td><b>Leaderboard subtotal</b></td><td class="es-num">28,755</td><td class="es-num">5,301</td><td class="es-num">174</td></tr><tr><td>ArXiv papers (LLM extraction)</td><td class="es-num">17,228</td><td class="es-num">1,726</td><td class="es-num">1,806</td></tr><tr><td>Papers With Code</td><td class="es-num">576</td><td class="es-num">383</td><td class="es-num">16</td></tr><tr><td><b>Total</b></td><td class="es-num">46,559</td><td class="es-num">7,398</td><td class="es-num">1,954</td></tr></tbody>
+      <tbody><tr><td>Open LLM Leaderboard v2</td><td class="es-num">26,790</td><td class="es-num">4,465</td><td class="es-num">6</td></tr><tr><td>AlpacaEval 2</td><td class="es-num">446</td><td class="es-num">223</td><td class="es-num">2</td></tr><tr><td>BFCL</td><td class="es-num">327</td><td class="es-num">109</td><td class="es-num">3</td></tr><tr><td>BigCodeBench</td><td class="es-num">280</td><td class="es-num">156</td><td class="es-num">2</td></tr><tr><td>Chatbot Arena</td><td class="es-num">218</td><td class="es-num">218</td><td class="es-num">1</td></tr><tr><td>EvalPlus</td><td class="es-num">214</td><td class="es-num">125</td><td class="es-num">2</td></tr><tr><td>HF Model Card</td><td class="es-num">207</td><td class="es-num">11</td><td class="es-num">156</td></tr><tr><td>WildBench</td><td class="es-num">122</td><td class="es-num">61</td><td class="es-num">2</td></tr><tr><td>SWE-bench</td><td class="es-num">117</td><td class="es-num">117</td><td class="es-num">1</td></tr><tr><td>MT-Bench</td><td class="es-num">34</td><td class="es-num">34</td><td class="es-num">1</td></tr><tr><td><b>Leaderboard subtotal</b></td><td class="es-num">28,755</td><td class="es-num">5,301</td><td class="es-num">174</td></tr><tr><td>arXiv papers (LLM extraction)</td><td class="es-num">17,228</td><td class="es-num">1,726</td><td class="es-num">1,806</td></tr><tr><td>Papers With Code</td><td class="es-num">576</td><td class="es-num">383</td><td class="es-num">16</td></tr><tr><td><b>Total</b></td><td class="es-num">46,559</td><td class="es-num">7,398</td><td class="es-num">1,954</td></tr></tbody>
     </table>
     </div>
     <p class="es-small">Model and benchmark totals are smaller than the column sums because some appear in several sources. <a href="data/paper/sources.csv">Table as CSV</a>.</p>
     <div class="d-article es-plain"><figure class="fig l-body-outset" id="fig-coverage">
-  <div tabindex="0" role="region" aria-label="Per-leaderboard coverage grid, scrolls sideways on small screens" class="scroll">
+  <div tabindex="0" role="region" aria-label="Coverage bars, scroll sideways on small screens" class="scroll">
 <table class="cov"><thead><tr><th scope="col"><span class="sr">Field</span></th><th scope="col"><b>All 12 sources</b> 46,559 records</th><th scope="col"><b>10 leaderboard sources</b> 28,755 records</th><th scope="col"><b>9 leaderboards without Open LLM Leaderboard v2</b> 1,965 records</th></tr></thead>
 <tbody>
 <tr><th scope="row">Shot count</th><td data-label="All 12 sources, 46,559 records"><span class="cell"><span class="track"><span class="fill" style="--v:80.5"></span></span><span class="v">80.5%</span></span></td><td data-label="10 leaderboard sources, 28,755 records"><span class="cell"><span class="track"><span class="fill" style="--v:98.0"></span></span><span class="v">98.0%</span></span></td><td data-label="9 leaderboards without Open LLM Leaderboard v2, 1,965 records"><span class="cell"><span class="track"><span class="fill" style="--v:71.0"></span></span><span class="v">71.0%</span></span></td></tr>
@@ -98,9 +98,9 @@
   </div>
   <ul class="legend">
     <li><span class="swatch" style="background:var(--gold)"></span>record holds a value</li>
-    <li><span class="swatch" style="background:repeating-linear-gradient(135deg,var(--gold) 0 3px,var(--gold-3) 3px 6px)"></span>harness name we attached from documentation (the one field where we know the exact split)</li>
+    <li><span class="swatch" style="background:repeating-linear-gradient(135deg,var(--gold) 0 3px,var(--gold-3) 3px 6px)"></span>harness name assigned from platform documentation</li>
   </ul>
-  <div tabindex="0" role="region" aria-label="Judge ratings chart, scrolls sideways on small screens" class="scroll">
+  <div tabindex="0" role="region" aria-label="Per-leaderboard coverage grid, scrolls sideways on small screens" class="scroll">
 <table class="grid"><thead><tr><th scope="col">Leaderboard <small>(records)</small></th><th scope="col">Shot count</th><th scope="col">Harness</th><th scope="col">Chain-of-thought status</th><th scope="col">Prompt template</th><th scope="col">Temperature</th></tr></thead>
 <tbody>
 <tr><th scope="row">Open LLM Leaderboard v2 <small>(26,790)</small></th><td><span class="sq full">100</span></td><td><span class="sq att">100</span></td><td><span class="sq part" style="--v:83.3">83.3</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td></tr>
@@ -111,11 +111,11 @@
 <tr><th scope="row">EvalPlus <small>(214)</small></th><td><span class="sq full">100</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td></tr>
 <tr><th scope="row">Hugging Face model cards <small>(207)</small></th><td><span class="sq part" style="--v:5.8">5.8</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td></tr>
 <tr><th scope="row">WildBench <small>(122)</small></th><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td></tr>
-<tr><th scope="row">SWE-Bench <small>(117)</small></th><td><span class="sq full">100</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td></tr>
+<tr><th scope="row">SWE-bench <small>(117)</small></th><td><span class="sq full">100</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td></tr>
 <tr><th scope="row">MT-Bench <small>(34)</small></th><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td><td><span class="sq none">0</span></td></tr>
 </tbody></table>
   </div>
-  <figcaption><b>Top:</b> share of records with a value for each field, under three denominators. <b>Bottom:</b> the same five fields for each of the ten leaderboards, as a percentage of that leaderboard's records. A field counts as filled if it holds anything other than "unknown", including values we inferred from platform documentation or set by default, so these numbers describe our corpus and overstate what the sources publish. Scoring mode has no row because no source records it. <a href="data/paper/coverage.csv">Bars as CSV</a>, <a href="data/paper/sources.csv">grid as CSV</a>.</figcaption>
+  <figcaption><b>Coverage of five evaluation-configuration fields.</b> <b>Top:</b> share of records with a value for each field, for all 12 sources, the ten leaderboard sources, and the nine leaderboards other than OLv2. <b>Bottom:</b> the same fields for each of the ten leaderboards, as a percentage of that leaderboard's records. A field counts as populated if it holds any value other than "unknown", including values inferred from platform documentation or set by pipeline defaults, so these numbers describe our corpus and overstate what the sources themselves report. The harness values of OLv2 records (hatched) were assigned from the platform's documentation, as was their chain-of-thought status; no leaderboard API returns either field. Scoring mode has no row because no source records it. <a href="data/paper/coverage.csv">Bars as CSV</a>, <a href="data/paper/sources.csv">grid as CSV</a>.</figcaption>
 </figure>
 <figure class="fig" id="fig-overlap">
   <div class="sliver" role="img" aria-label="291 of 41,999 pairs, 0.69 percent"><i></i></div>
@@ -126,7 +126,7 @@
     <li data-b="b2" tabindex="0"><span class="swatch b2"></span><b>45</b> between 1 and 5 pp apart</li>
     <li data-b="b3" tabindex="0"><span class="swatch b3"></span><b>169</b> more than 5 pp apart</li>
   </ul>
-  <figcaption>Each square is one model and benchmark pair reported by at least two sources. Blue squares are pairs whose sources agree to within 1 pp, and the two golds are pairs whose sources do not. Hover over a row of the key, or over a square, to pick out one group. 214 of the 291 (74%) differ by more than 1 pp and 169 (58%) by more than 5 pp, which leaves 77 within 1 pp and 45 between 1 and 5. The squares within a band are interchangeable: we are showing counts, not individual pairs. Name matching can miss pairs, which makes 291 a lower bound.</figcaption>
+  <figcaption>Each square is one model–benchmark pair reported by at least two sources. Blue squares are pairs whose sources agree within 1 pp; the two shades of gold are pairs whose sources do not. Hover over a row of the key, or over a square, to pick out one group. 214 of the 291 pairs (74%) differ by more than 1 pp and 169 (58%) by more than 5 pp, which leaves 77 within 1 pp and 45 between 1 and 5 pp. The squares within a band are interchangeable: the figure shows counts, not individual pairs. Name matching can miss pairs, which makes 291 a lower bound.</figcaption>
 </figure></div>
   </section>
 </div>
@@ -136,12 +136,12 @@
   <div class="es-foot-in">
     <div>
       <p><b>EvalSpec 1.0</b></p>
-      <p>A minimum reporting standard for LLM evaluation results, proposed in "LLM Evaluation Discrepancies And How To Prevent Them" (Findings of EACL 2027).</p>
+      <p>A minimum reporting specification for LLM evaluation results, proposed in "LLM Evaluation Discrepancies and How to Prevent Them" (Findings of EACL 2027).</p>
       <p>Built on 20 November 2026 from 45,705 records. No tracking, no external requests.</p>
     </div>
     <ul>
       <li><span class="es-pending" title="The link will be added when the paper is online">Paper (link pending)</span></li>
-      <li><a href="article.html">Interactive article</a></li>
+      <li><a href="article.html">Article</a></li>
       <li><a href="https://github.com/psychias/EvalSpec">Code</a></li>
       <li><a href="https://huggingface.co/datasets/Psychias/EvalSpec_Dataset">EvalSpec datastore</a></li>
     </ul>
@@ -153,7 +153,7 @@
     </ul>
   </div>
 </footer>
-<script src="data/spec.js?v=be4636aa" defer></script>
+<script src="data/spec.js?v=838b088f" defer></script>
 <script src="assets/js/site.js?v=388bdc60" defer></script>
 <script src="assets/js/article.js?v=a52e8ac8" defer></script>
 </body>

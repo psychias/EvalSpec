@@ -10,7 +10,7 @@
     "evaluator_relationship": "third_party",
     "additional_details": {
       "evidence_source": "documentation-inferred",
-      "sample_origin": "Appendix E of the paper: the leaderboard's API row for google/gemma-2-9b, retrieved 2026-07-30"
+      "sample_origin": "Appendix A6 of the paper: the leaderboard's API row for google/gemma-2-9b, retrieved 2026-07-30"
     }
   },
   "eval_library": {
@@ -58,7 +58,7 @@
         "source_type": "other"
       },
       "metric_config": {
-        "metric_name": "accuracy",
+        "metric_name": "acc_norm",
         "lower_is_better": false,
         "score_type": "continuous",
         "min_score": 0.0,

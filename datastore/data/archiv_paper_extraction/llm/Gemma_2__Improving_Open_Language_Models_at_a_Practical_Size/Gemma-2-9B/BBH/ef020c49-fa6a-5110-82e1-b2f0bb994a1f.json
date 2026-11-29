@@ -10,7 +10,7 @@
     "evaluator_relationship": "first_party",
     "additional_details": {
       "evidence_source": "LLM-extracted",
-      "sample_origin": "Section 5 and Appendices G and H of the paper",
+      "sample_origin": "Section 5 and Appendices A8 and A9 of the paper",
       "paper_url": "https://arxiv.org/abs/2408.00118",
       "arxiv_id": "2408.00118",
       "paper_title": "Gemma 2: Improving Open Language Models at a Practical Size",

@@ -5,7 +5,7 @@ and its own schema file (`evalspec-<version>.schema.json`).
 
 ## 1.0
 
-The field set of Table 2 and Appendix J of "LLM Evaluation Discrepancies And How To
+The field set of Table 2 and Appendix A11 of "LLM Evaluation Discrepancies and How to
 Prevent Them" (Findings of EACL 2027): 13 Required, 5 Recommended and 3 Full fields,
 four scoring modes and five provenance tags. EvalSpec 1.0 is a conformance profile
 over Every Eval Ever (EEE) 0.2.1 with the eight additional fields used in the paper.
@@ -14,9 +14,8 @@ The paper defines the fields. To check a record by machine, this version also fi
 the following. Each point is a reading of the paper, not a change to it.
 
 - **Names.** The benchmark is named in `benchmark_id` and the run time in
-  `evaluation_timestamp`. The released hook writes `benchmark`, and the worked
-  example in the paper's appendix writes `eval_timestamp`; the tools accept
-  `benchmark` and report it.
+  `evaluation_timestamp`, as in Table 2. The released hook writes `benchmark`;
+  the tools accept `benchmark` and report it.
 - **Hashes.** `sha256:` followed by all 64 hexadecimal digits.
 - **Missing values.** The literal `unknown`, an empty text and `null` mean "not on
   record". For `judge_model`, `null` states that no judge was involved, and it is

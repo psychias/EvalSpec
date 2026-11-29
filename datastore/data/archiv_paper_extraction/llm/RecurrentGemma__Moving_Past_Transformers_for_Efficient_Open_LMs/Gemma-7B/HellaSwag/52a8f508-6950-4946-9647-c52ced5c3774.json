@@ -10,7 +10,7 @@
     "evaluator_relationship": "first_party",
     "additional_details": {
       "evidence_source": "LLM-extracted",
-      "sample_origin": "Section 5 and Appendices G and H of the paper",
+      "sample_origin": "Section 5 and Appendices A8 and A9 of the paper",
       "paper_url": "https://arxiv.org/abs/2404.07839",
       "arxiv_id": "2404.07839",
       "paper_title": "RecurrentGemma: Moving Past Transformers for Efficient Open LMs",

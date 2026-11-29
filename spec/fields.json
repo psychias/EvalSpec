@@ -2,7 +2,7 @@
   "name": "EvalSpec",
   "version": "1.0",
   "status": "Field set as published in Table 2 of the paper. No record collected from public sources for the paper satisfies the Required tier.",
-  "defined_in": "LLM Evaluation Discrepancies And How To Prevent Them (Findings of EACL 2027), Table 2 and Appendix J",
+  "defined_in": "LLM Evaluation Discrepancies and How to Prevent Them (Findings of EACL 2027), Table 2 and Appendix A11",
   "extends": {
     "name": "Every Eval Ever (EEE)",
     "version": "0.2.1",
@@ -136,7 +136,7 @@
         "preference",
         "execution"
       ],
-      "description": "E.g., log-likelihood, generation, preference, or execution",
+      "description": "One of log-likelihood, generation, preference, or execution",
       "guidance": "One of the four values of the controlled vocabulary. A pipeline with several stages is labelled by the stage that produces the reported number; the other stage goes in benchmark_variant.",
       "eee_path": "evaluation_results[].generation_config.additional_details.scoring_mode",
       "eee_also": [
@@ -151,7 +151,7 @@
       "tier": "required",
       "applies": "always",
       "type": "string",
-      "description": "Software or eval. framework used to run the benchmark",
+      "description": "Software or evaluation framework used to run the benchmark",
       "guidance": "The name the framework is released under. For an in-house pipeline, a name that identifies it.",
       "eee_path": "eval_library.name",
       "eee_also": [
@@ -161,7 +161,7 @@
       "aliases": [
         "eval_library.name"
       ],
-      "because": "Unknown for 98% of the cross-source disagreements.",
+      "because": "Unknown for 98% of the cross-source disagreements above 1 pp.",
       "example": "lm-evaluation-harness"
     },
     {
@@ -266,7 +266,7 @@
       "tier": "required",
       "applies": "generation",
       "type": "string",
-      "description": "Answer-extractor or parser id and version",
+      "description": "Answer-extractor or parser identifier and version",
       "guidance": "Required when scoring_mode is generation. Name the extractor and the version or commit it comes from.",
       "eee_path": "evaluation_results[].generation_config.additional_details.answer_parser_version",
       "eee_also": [],
@@ -277,7 +277,7 @@
       "tier": "required",
       "applies": "judge",
       "type": "sha256",
-      "description": "SHA-256 of the canonicalized judge prompt + rubric",
+      "description": "SHA-256 of the canonicalized judge prompt and rubric",
       "guidance": "Required when a judge produces the score. Same format as prompt_template_hash.",
       "eee_path": "evaluation_results[].generation_config.additional_details.judge_prompt_hash",
       "eee_also": [
@@ -290,7 +290,7 @@
       "tier": "required",
       "applies": "judge",
       "type": "string",
-      "description": "Procedure for converting judge response into score",
+      "description": "Procedure for converting the judge response into a score",
       "guidance": "Required when a judge produces the score. How the judge's reply becomes a number, and how replies are aggregated.",
       "eee_path": "evaluation_results[].generation_config.additional_details.judge_score_rule",
       "eee_also": [
@@ -363,7 +363,7 @@
       "tier": "full",
       "applies": "always",
       "type": "url",
-      "description": "Link to raw outputs, log or eval. artifacts",
+      "description": "Link to raw outputs, logs, or evaluation artifacts",
       "guidance": "A public http or https address.",
       "eee_path": "evaluation_results[].generation_config.additional_details.provenance_url",
       "eee_also": [

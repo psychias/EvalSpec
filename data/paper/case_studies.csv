@@ -14,7 +14,7 @@ undocumented scoring and parsing,MAmmoTH2-7B-Plus,BBH,model paper,63.10,
 undocumented scoring and parsing,Qwen2.5-14B-Instruct,GSM8K,controlled run (plain prompt),58.5,"5-shot, temperature 0, lm-evaluation-harness 0.4.11"
 undocumented scoring and parsing,Qwen2.5-14B-Instruct,GSM8K,controlled run (instruct prompt),57.0,"5-shot, temperature 0, lm-evaluation-harness 0.4.11"
 undocumented scoring and parsing,Qwen2.5-14B-Instruct,GSM8K,controlled run (cot prompt),2.5,"5-shot, temperature 0, lm-evaluation-harness 0.4.11"
-one name several protocols,Mistral-7B,Belebele,Reka report,32.80,"0-shot, average over 150 language variants"
+one name several protocols,Mistral-7B,Belebele,Reka report,32.80,"0-shot, average over the 150 languages listed in the Reka report"
 one name several protocols,Mistral-7B,Belebele,Falcon2 report,79.42,"5-shot, English only"
 one name several protocols,Mistral-7B,Belebele,Falcon2 report (0-shot English),32.48,
 one name several protocols,Llama-2-Chat-7B,TruthfulQA,Code Llama paper,57.04,"6-shot, GPT-3 judge"

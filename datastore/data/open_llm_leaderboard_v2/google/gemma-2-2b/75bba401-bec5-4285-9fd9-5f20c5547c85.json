@@ -30,7 +30,7 @@
         "source_type": "other"
       },
       "metric_config": {
-        "metric_name": "accuracy",
+        "metric_name": "acc_norm",
         "lower_is_better": false,
         "score_type": "continuous",
         "min_score": 0.0,

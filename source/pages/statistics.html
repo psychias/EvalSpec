@@ -8,13 +8,13 @@
 
   <section>
     <h2>The datastore today</h2>
-    <p class="es-small">Built on {{built}} from {{files}} files in the {{datastore_name}} datastore.</p>
+    <p class="es-small">The records were collected between March and June 2026 and are held in {{files}} files in the {{datastore_name}} datastore. Here, each paper, leaderboard, and model card counts as one source. The paper's 12 sources (Table 1) count the 100 arXiv papers as a single source, and its corpus of 46,559 records differs from the datastore; the counts in this part therefore differ from those in the next.</p>
     {{tiles}}
 
     <div class="es-two" style="margin-top:28px">
       <div>
         <h3 style="margin-top:0">Fields on record</h3>
-        <p class="es-small">For each field, the records that carry a value out of the records it applies to, by who filled the value in.</p>
+        <p class="es-small">For each field, the records that carry a value out of the records it applies to, by who filled the value in. A field counts as on record if it holds a value under any provenance tag. Coverage therefore includes inferred and defaulted values and describes what the datastore contains, not what the sources themselves report.</p>
         <div class="es-seg" role="group" aria-label="Records counted" id="stat-track" style="margin:4px 0 14px">
           <button type="button" data-show="all" aria-pressed="true">All records</button>
           <button type="button" data-show="author-reported" aria-pressed="false">Author-reported</button>
@@ -30,7 +30,7 @@
         <p class="es-small">In the paper's corpus no source records this field. Counted here over all records in the datastore.</p>
         {{mode_rows}}
         <h3>Who filled in the records</h3>
-        <p class="es-small">The provenance tag of each record. Only source-reported records are shown as author-reported.</p>
+        <p class="es-small">The provenance tag of each record. Only source-reported records are shown as author-reported. All other records are predicted: their values were not stated by the producer of the result. Leaderboard records are predicted because their procedure fields are established from platform documentation, although their scores come from the leaderboard itself.</p>
         {{tag_rows}}
         <h3>Tiers reached</h3>
         {{tier_rows}}

@@ -52,9 +52,10 @@ def pct(part, whole) -> str:
 
 
 def meter(cov, thin=False) -> str:
-    """Stacked bar: first-hand, read by an LLM, inferred. The empty rest is what is not on record."""
+    """Stacked bar: source-reported or API-exposed, LLM-extracted, documentation-inferred or pipeline-default. The empty rest is what is not on record."""
     of = cov["of"]
-    parts = [("is-first", cov["first_hand"], "first-hand"), ("is-llm", cov["llm"], "read by an LLM"), ("is-inferred", cov["inferred"], "inferred")]
+    parts = [("is-first", cov["first_hand"], "source-reported or API-exposed"), ("is-llm", cov["llm"], "LLM-extracted"),
+             ("is-inferred", cov["inferred"], "documentation-inferred or pipeline-default")]
     label = ", ".join(f"{pct(n, of)} {name}" for _, n, name in parts if n) or "nothing on record"
     tip = "; ".join(f"{name}: {num(n)} of {num(of)}" for _, n, name in parts) + f"; not on record: {num(of - cov['have'])} of {num(of)}"
     segs = "".join(f'<i class="{cls}" style="width:{share(n, of):.2f}%"></i>' for cls, n, _ in parts if n)
@@ -63,7 +64,7 @@ def meter(cov, thin=False) -> str:
 
 
 def provenance_key(with_missing=True) -> str:
-    items = [("is-first", "reported first-hand"), ("is-llm", "read from the source by an LLM"), ("is-inferred", "inferred by a pipeline")]
+    items = [("is-first", "source-reported or API-exposed"), ("is-llm", "LLM-extracted"), ("is-inferred", "documentation-inferred or pipeline-default")]
     if with_missing:
         items.append(("is-missing", "not on record"))
     return '<ul class="es-key">' + "".join(f'<li><span class="es-mark {c}"></span>{t}</li>' for c, t in items) + "</ul>"
@@ -148,10 +149,14 @@ def tiles(stats) -> str:
 def field_rows(fields, spec) -> str:
     """Meter list: one row per EvalSpec field, grouped by tier."""
     out = []
+    mode_known = any(f["name"] == "scoring_mode" and f["have"] for f in fields)
     for tier in spec["tiers"]:
         rows = []
         for f in fields:
             if f["tier"] != tier["id"]:
+                continue
+            if not f["applies"] and not mode_known:
+                rows.append(f'<dt>{esc(f["name"])}</dt><dd class="es-na">not known: no record states a scoring mode</dd>')
                 continue
             cov = {"of": f["applies"], "have": f["have"], "first_hand": f["first_hand"], "llm": f["llm"], "inferred": f["inferred"]}
             rows.append(f'<dt>{esc(f["name"])}</dt><dd>{meter(cov)}</dd>'

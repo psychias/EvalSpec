@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://psychias.github.io/EvalSpec/assets/img/og-site.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=a4967f39">
+<link rel="stylesheet" href="assets/css/site.css?v=ba69fa4e">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to the content</a>
@@ -106,7 +106,7 @@
         <dl class="es-deflist"><dt>source-reported</dt><dd>Stated by whoever produced the result.</dd><dt>API-exposed</dt><dd>Returned by the source&#x27;s own interface.</dd><dt>LLM-extracted</dt><dd>Read from a publication by a language model.</dd><dt>documentation-inferred</dt><dd>Established from platform documentation, not from the record.</dd><dt>pipeline-default</dt><dd>Filled in by a pipeline where the source is silent.</dd></dl>
         <p>A record states its tag once, for all its values, in <code>source_metadata.additional_details.evidence_source</code>. A single field can differ: <code>evidence_source.n_shot</code> next to it overrides the tag for <code>n_shot</code>. In a flat record, <code>evidence_source</code> is either one tag or an object that maps <code>default</code> and field names to tags.</p>
         <p>The tag decides which of two tracks a record is shown in.</p>
-        <dl class="es-deflist"><dt>Author-reported</dt><dd>The record was written or emitted by whoever ran the evaluation. Its default provenance tag is source-reported.</dd><dt>Predicted</dt><dd>The record was filled in by someone other than the evaluator: read from a paper by a language model, or inferred from documentation and defaults. Uploading the record does not make it author-reported.</dd></dl>
+        <dl class="es-deflist"><dt>Author-reported</dt><dd>The record&#x27;s values were stated by the producer of the result. Its default provenance tag is source-reported.</dd><dt>Predicted</dt><dd>The record&#x27;s values were not stated by the producer: they were read from a publication by a language model, established from platform documentation, or filled by a pipeline where the source is silent. Uploading the record does not make it author-reported.</dd></dl>
         <p>A record read from a paper by a language model also names the model that read it, in <code>source_metadata.additional_details.extractor_model</code>, in the same way a judged score names its judge.</p>
         <p>Records written before the tags existed are read as follows. A file whose <code>source_type</code> is <code>evaluation_run</code> is source-reported. A file extracted from an arXiv paper is LLM-extracted. Anything else is documentation-inferred, except that the names of the model and the benchmark count as API-exposed: a source always states those itself.</p>
       </section>
@@ -379,7 +379,7 @@ The records are available at &lt;address&gt; and in the EvalSpec datastore.</cod
     <div>
       <p><b>EvalSpec 1.0</b></p>
       <p>A minimum reporting specification for LLM evaluation results, proposed in "LLM Evaluation Discrepancies and How to Prevent Them" (Findings of EACL 2027).</p>
-      <p>Built on 20 November 2026 from 45,705 records. No tracking, no external requests.</p>
+      <p>Built on 7 December 2026 from 45,705 records. No tracking, no external requests.</p>
     </div>
     <ul>
       <li><span class="es-pending" title="The link will be added when the paper is online">Paper (link pending)</span></li>
@@ -395,7 +395,7 @@ The records are available at &lt;address&gt; and in the EvalSpec datastore.</cod
     </ul>
   </div>
 </footer>
-<script src="data/spec.js?v=5f496eb9" defer></script>
+<script src="data/spec.js?v=81fede75" defer></script>
 <script src="assets/js/site.js?v=388bdc60" defer></script>
 </body>
 </html>

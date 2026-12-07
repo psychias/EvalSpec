@@ -223,6 +223,7 @@ table.grid td { text-align: center; }
 .sq.full { background: var(--gold); color: #000; font-weight: 600; }
 .sq.att { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, var(--gold-3) 3px 6px); color: #000; font-weight: 600; }
 .sq.part { background: linear-gradient(90deg, var(--gold) calc(var(--v) * 1%), var(--gold-4) 0); color: #000; }
+.sq.part.att { background: linear-gradient(90deg, transparent calc(var(--v) * 1%), var(--gold-4) 0), repeating-linear-gradient(135deg, var(--gold) 0 3px, var(--gold-3) 3px 6px); font-weight: 600; }
 .sq.none { outline: 0; border: 1.5px dashed rgba(0, 0, 0, 0.35); color: var(--ink-3); background: #fff; }
 table.grid tbody tr:hover th, table.grid tbody tr:focus-within th { font-weight: 600; }
 

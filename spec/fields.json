@@ -87,12 +87,12 @@
     {
       "id": "author-reported",
       "label": "Author-reported",
-      "definition": "The record was written or emitted by whoever ran the evaluation. Its default provenance tag is source-reported."
+      "definition": "The record's values were stated by the producer of the result. Its default provenance tag is source-reported."
     },
     {
       "id": "predicted",
       "label": "Predicted",
-      "definition": "The record was filled in by someone other than the evaluator: read from a paper by a language model, or inferred from documentation and defaults. Uploading the record does not make it author-reported."
+      "definition": "The record's values were not stated by the producer: they were read from a publication by a language model, established from platform documentation, or filled by a pipeline where the source is silent. Uploading the record does not make it author-reported."
     }
   ],
   "missing_values": [

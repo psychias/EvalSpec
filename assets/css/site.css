@@ -332,6 +332,7 @@ th { text-align: left; }
 .es-rows dt.is-plain { font-family: var(--sans); font-size: 14px; }
 .es-rows dd { margin: 0; }
 .es-rows dd.es-num { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); white-space: nowrap; }
+.es-rows dd.es-na { grid-column: 2 / 4; color: var(--ink-2); }
 .es-rowhead { font-size: 13px; font-weight: 600; color: var(--ink-2); padding-top: 12px; border-top: 1px solid var(--rule); margin: 10px 0 7px; }
 .es-rowhead:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 @media (max-width: 479px) { .es-rows { grid-template-columns: minmax(0, 10.5em) minmax(56px, 1fr) auto; gap: 7px 8px; } }

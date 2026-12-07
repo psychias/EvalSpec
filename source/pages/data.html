@@ -32,7 +32,7 @@ python -m unittest discover -s tests     # optional: check the build</code></pre
 
   <section class="es-section" id="format">
     <h2>What a datastore record looks like</h2>
-    <p class="es-prose">One file per source, <code>{{data_dir}}/&lt;source&gt;.jsonl</code>, with one EEE entry on each line; each of the paper's 12 sources (Table 1) has one file, and all arXiv papers share one. An entry holds the results of one model from that source and can hold several results; as in the paper, each result counts as one record. The <a href="spec.html#formats">Spec</a> page shows where each EvalSpec field lives in it.</p>
+    <p class="es-prose">One file for each of the paper's 12 sources (Table 1), <code>{{data_dir}}/&lt;source&gt;.jsonl</code>, with one EEE entry on each line; all arXiv papers share one file. An entry holds the results of one model from that source and can hold several results; as in the paper, each result counts as one record. The <a href="spec.html#formats">Spec</a> page shows where each EvalSpec field lives in it.</p>
     <pre tabindex="0" aria-label="A datastore record"><code>{{file_example}}</code></pre>
     <p class="es-small">{{file_example_caption}}</p>
   </section>

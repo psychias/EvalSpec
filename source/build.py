@@ -350,8 +350,8 @@ def data_page(cfg, reg, meta, base):
     stats = reg["stats"]
     rows = [
         (f'{ds["name"]} datastore', "the home of every submission",
-         "One file per source with one Every Eval Ever entry per line, author-reported and predicted; each of the paper's 12 sources (Table 1) has one file, "
-         "and all arXiv papers share one. New records arrive as pull requests.",
+         "One file for each of the paper's 12 sources (Table 1), with one Every Eval Ever entry per line, author-reported and predicted; "
+         "all arXiv papers share one file. New records arrive as pull requests.",
          f"EEE {esc(eee)} with eight added fields<br>{data}",
          [("Datastore on Hugging Face", ds["url"]), (f'The {blocks.num(stats["records"])} records on this site as CSV', "data/records.csv"),
           ("The board as CSV", "data/board.csv"), ("Counts as JSON", "data/stats.json")]),
@@ -398,17 +398,27 @@ def data_page(cfg, reg, meta, base):
 
 
 def example_notes(doc) -> str:
-    """Where an entry written before the provenance tags departs from the spec, say so under it."""
-    details = (doc.get("source_metadata") or {}).get("additional_details") or {}
+    """Under an entry that does not store its provenance tags: where the tags come from, and where the entry departs from the spec."""
+    meta = doc.get("source_metadata") or {}
+    details = meta.get("additional_details") or {}
     if "evidence_source" in details:
         return ""
+    if meta.get("source_type") == "evaluation_run":
+        how = "stated by the producer and are therefore source-reported"
+    elif str(doc.get("evaluation_id", "")).startswith("arxiv") or "arxiv_id" in details:
+        how = "read from a publication and are therefore LLM-extracted"
+    else:
+        how = "established from platform documentation and are therefore documentation-inferred"
+    text = (" Each metadata value carries one of five provenance tags (Section 3.1 of the paper); in the released files, the tag follows "
+            f"from the source rather than being stored with each value. The values of this entry were {how}.")
     result = (doc.get("evaluation_results") or [{}])[0]
     parts = []
     if result.get("evaluation_timestamp", doc.get("evaluation_timestamp")) == doc.get("retrieved_timestamp"):
-        parts.append("its <code>evaluation_timestamp</code> holds the extraction date")
+        parts.append("<code>evaluation_timestamp</code> holds the extraction date")
     if ((result.get("generation_config") or {}).get("generation_args") or {}).get("prompt_template"):
         parts.append("<code>prompt_template</code> a label rather than the prompt")
-    text = " This entry predates the provenance tags" + ("; " + ", and ".join(parts) if parts else "") + "."
+    if parts:
+        text += " In this entry, " + ", and ".join(parts) + "."
     if "validated" in details:
         text += (" The <code>validated</code> flag marks whether the extracted values (score, model, benchmark, metric, and settings) "
                  "appear in the paper's text, as determined by automatic string matching rather than manual review.")

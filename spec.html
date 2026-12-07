@@ -68,7 +68,7 @@
 
       <section id="eee">
         <h2>Relation to Every Eval Ever</h2>
-        <p>EvalSpec extends the <a href="https://evalevalai.com/infrastructure/2026/02/17/everyevalever-launch/">Every Eval Ever</a> (EEE) schema. EEE stores a model's result on a benchmark, together with its source and its evaluation library, as one JSON file. EvalSpec is a conformance profile over this schema, not a competing format.</p>
+        <p>EvalSpec extends the <a href="https://evalevalai.com/infrastructure/2026/02/17/everyevalever-launch/">Every Eval Ever</a> (EEE) schema. EEE stores a model's result on a benchmark, together with its source and its evaluation library, as one JSON file. EvalSpec is a conformance profile over the extended schema, not a competing format.</p>
         <p>The records behind the paper use EEE 0.2.1 with eight additional fields: <code>shots</code>, <code>chain_of_thought</code> and <code>reasoning_mode</code> in <code>generation_args</code>; <code>parameter_count</code>, <code>quantization</code> and <code>model_alignment</code> in <code>model_info</code>; <code>dataset_split</code> and <code>sample_size</code> in <code>source_data</code>. These are extensions of the schema and are separate from the 21 EvalSpec fields. Two of them hold EvalSpec fields: <code>shots</code> holds <code>n_shot</code>, and <code>quantization</code> is the field of the same name.</p>
         <ul>
           <li>Every EvalSpec record is a valid EEE file. A tool that reads EEE reads an EvalSpec record unchanged.</li>

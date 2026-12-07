@@ -302,7 +302,7 @@ def spec_page(cfg, reg, meta, base):
         ("A record at the Required tier", "A flat record for a score obtained by generation. Eleven Required fields apply to it.", "required-generation.json"),
         ("A judged score", "When a judge produces the score, <code>judge_prompt_hash</code> and <code>judge_score_rule</code> apply as well.", "required-judge.json"),
         ("What the released hook writes", "The record printed in the paper, with its hash written in full. The hook names the benchmark in <code>benchmark</code> "
-         "and leaves out two Required fields and the range of the score.", "hook-output.json"),
+         "and leaves out two Required fields, <code>benchmark_variant</code> and <code>answer_parser_version</code>, and the range of the score.", "hook-output.json"),
         ("A predicted record", "Read from a publication by a language model. One field was added from documentation and is tagged on its own.", "predicted.json"),
         ("A datastore file", "The EEE form of a record at the Full tier. Fields without an EEE slot sit in <code>generation_config.additional_details</code>.",
          "full-tier.eee.json"),

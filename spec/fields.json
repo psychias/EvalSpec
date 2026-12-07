@@ -6,26 +6,26 @@
   "extends": {
     "name": "Every Eval Ever (EEE)",
     "version": "0.2.1",
-    "note": "EvalSpec is an extended version of EEE. Every EvalSpec record is an EEE record (v0.2.1 plus the eight additive fields used in the paper). EvalSpec says which EEE fields are mandatory and adds the ones EEE has no slot for."
+    "note": "EvalSpec is a conformance profile that extends EEE v0.2.1, plus the eight additional fields used in the paper. Every EvalSpec record is an EEE record. EvalSpec makes existing EEE slots mandatory and writes the fields EEE has no slot for in generation_config.additional_details."
   },
   "tiers": [
     {
       "id": "required",
       "label": "Required",
       "purpose": "comparability",
-      "description": "Lets a reader decide whether two scores were produced under the same regime."
+      "description": "For comparability: lets a reader decide whether two scores were produced under the same regime."
     },
     {
       "id": "recommended",
       "label": "Recommended",
       "purpose": "reproducibility",
-      "description": "Adds what is needed to re-run the evaluation."
+      "description": "For reproducibility: decoding settings, seed, quantization and hardware, needed to re-run the evaluation."
     },
     {
       "id": "full",
       "label": "Full",
       "purpose": "audit",
-      "description": "Adds what is needed to audit the evaluation."
+      "description": "For audit: raw outputs, the contamination check and compute."
     }
   ],
   "scoring_modes": [
@@ -92,7 +92,7 @@
     {
       "id": "predicted",
       "label": "Predicted",
-      "definition": "The record was filled in by someone other than the evaluator: read from a paper by a language model, or inferred from documentation and defaults. A person still uploads it."
+      "definition": "The record was filled in by someone other than the evaluator: read from a paper by a language model, or inferred from documentation and defaults. Uploading the record does not make it author-reported."
     }
   ],
   "missing_values": [
@@ -117,7 +117,7 @@
       "applies": "always",
       "type": "string",
       "description": "Benchmark name and release version",
-      "guidance": "The benchmark's usual name, with its release or task version where one exists.",
+      "guidance": "",
       "eee_path": "evaluation_results[].evaluation_name",
       "eee_also": [],
       "aliases": [
@@ -137,14 +137,18 @@
         "execution"
       ],
       "description": "One of log-likelihood, generation, preference, or execution",
-      "guidance": "One of the four values of the controlled vocabulary. A pipeline with several stages is labelled by the stage that produces the reported number; the other stage goes in benchmark_variant.",
+      "guidance": "",
       "eee_path": "evaluation_results[].generation_config.additional_details.scoring_mode",
       "eee_also": [
         "evaluation_results[].generation_config.additional_details.scoring_method"
       ],
       "new_in_evalspec": true,
       "because": "Separates the 34.10 from the 68.20 for Gemma-2-9B on BBH.",
-      "example": "log-likelihood"
+      "example": "log-likelihood",
+      "see": {
+        "text": "Scoring modes for pipelines with several stages",
+        "href": "#modes"
+      }
     },
     {
       "name": "harness_name",
@@ -222,7 +226,7 @@
       "applies": "always",
       "type": "string_or_null",
       "description": "Scorer model (null if not applicable)",
-      "guidance": "null states that no judge was involved. In an EEE file, leave llm_scoring out and record a scoring_mode other than preference: the tools read that as null.",
+      "guidance": "In an EEE file, leave llm_scoring out and record a scoring_mode other than preference: the tools read that as null.",
       "eee_path": "evaluation_results[].metric_config.llm_scoring.judges[].model_info.id",
       "eee_also": [
         "evaluation_results[].generation_config.additional_details.judge_model"
@@ -255,7 +259,7 @@
       "applies": "always",
       "type": "sha256",
       "description": "SHA-256 of the fully rendered prompt (task template, system instruction, chat template)",
-      "guidance": "Written as sha256: followed by all 64 hexadecimal digits. The hash covers the task template, the system instruction and the chat template together.",
+      "guidance": "Written as sha256: followed by all 64 hexadecimal digits.",
       "eee_path": "evaluation_results[].generation_config.additional_details.prompt_template_hash",
       "eee_also": [],
       "because": "The prompt is the only thing that differs between 58.5% and 2.5% on GSM8K.",
@@ -267,7 +271,7 @@
       "applies": "generation",
       "type": "string",
       "description": "Answer-extractor or parser identifier and version",
-      "guidance": "Required when scoring_mode is generation. Name the extractor and the version or commit it comes from.",
+      "guidance": "",
       "eee_path": "evaluation_results[].generation_config.additional_details.answer_parser_version",
       "eee_also": [],
       "example": "lm-eval gsm8k strict-match, task version 3"
@@ -278,7 +282,7 @@
       "applies": "judge",
       "type": "sha256",
       "description": "SHA-256 of the canonicalized judge prompt and rubric",
-      "guidance": "Required when a judge produces the score. Same format as prompt_template_hash.",
+      "guidance": "Same format as prompt_template_hash.",
       "eee_path": "evaluation_results[].generation_config.additional_details.judge_prompt_hash",
       "eee_also": [
         "evaluation_results[].metric_config.llm_scoring.additional_details.judge_prompt_hash"
@@ -291,7 +295,7 @@
       "applies": "judge",
       "type": "string",
       "description": "Procedure for converting the judge response into a score",
-      "guidance": "Required when a judge produces the score. How the judge's reply becomes a number, and how replies are aggregated.",
+      "guidance": "Includes how the scores of single replies are aggregated.",
       "eee_path": "evaluation_results[].generation_config.additional_details.judge_score_rule",
       "eee_also": [
         "evaluation_results[].metric_config.llm_scoring.additional_details.judge_score_rule"
@@ -380,7 +384,7 @@
       "applies": "always",
       "type": "string",
       "description": "Decontamination method and execution date",
-      "guidance": "Name the method and the date it was run. Write none performed if there was no check.",
+      "guidance": "Write none performed if there was no check.",
       "eee_path": "evaluation_results[].generation_config.additional_details.contamination_check",
       "eee_also": [],
       "example": "n-gram overlap against the training corpus, 2026-06-30"
@@ -392,7 +396,7 @@
       "type": "number",
       "min": 0,
       "description": "Total GPU time, measured in device-hours",
-      "guidance": "Device-hours for this result, as a number.",
+      "guidance": "",
       "eee_path": "evaluation_results[].generation_config.additional_details.compute_hours",
       "eee_also": [],
       "example": 1.5

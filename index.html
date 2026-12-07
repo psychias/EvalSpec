@@ -34,7 +34,7 @@
   <section class="es-hero">
     <div>
       <h1>A benchmark score means little without the procedure that produced it.</h1>
-      <p class="es-lead">EvalSpec is a minimum reporting specification for LLM evaluation results. It names the fields a published score has to carry so that a reader can tell what was measured: 13 Required, 5 Recommended and 3 Full. EvalSpec is an extended version of the <a href="https://evalevalai.com/infrastructure/2026/02/17/everyevalever-launch/">Every Eval Ever</a> (EEE) schema.</p>
+      <p class="es-lead">EvalSpec is a minimum reporting specification for LLM evaluation results. It names the fields a published score has to carry so that a reader can tell what was measured: 13 Required, 5 Recommended and 3 Full. EvalSpec is a conformance profile that extends the <a href="https://evalevalai.com/infrastructure/2026/02/17/everyevalever-launch/">Every Eval Ever</a> (EEE) schema.</p>
       <form class="es-lookup" action="model.html" method="get" role="search" aria-label="Evaluation reports for a model" data-lookup>
         <label class="es-label" for="lookup">Find the evaluation reports for a model</label>
         <div class="es-lookup-row">
@@ -78,7 +78,7 @@
   <section class="es-section">
     <h2>The fields</h2>
     <p class="es-prose">Most EvalSpec fields name a place that already exists in an EEE record and make it mandatory. Only <code>scoring_mode</code> is added, because no EEE path carries it. The <a href="spec.html">Spec</a> page gives types, rules, the JSON Schema and worked examples.</p>
-    <div class="es-tiers"><div><h3>Required <span class="es-small">13 fields</span></h3><p>Lets a reader decide whether two scores were produced under the same regime.</p><ul><li>model_id</li><li>benchmark_id</li><li>scoring_mode</li><li>harness_name</li><li>harness_version</li><li>n_shot</li><li>benchmark_variant</li><li>judge_model</li><li>evaluation_timestamp</li><li>prompt_template_hash</li><li>answer_parser_version<small>when scoring_mode is generation</small></li><li>judge_prompt_hash<small>when a judge produces the score</small></li><li>judge_score_rule<small>when a judge produces the score</small></li></ul></div><div><h3>Recommended <span class="es-small">5 fields</span></h3><p>Adds what is needed to re-run the evaluation.</p><ul><li>temperature</li><li>top_p</li><li>quantization</li><li>hardware</li><li>random_seed</li></ul></div><div><h3>Full <span class="es-small">3 fields</span></h3><p>Adds what is needed to audit the evaluation.</p><ul><li>provenance_url</li><li>contamination_check</li><li>compute_hours</li></ul></div></div>
+    <div class="es-tiers"><div><h3>Required <span class="es-small">13 fields</span></h3><p>For comparability: lets a reader decide whether two scores were produced under the same regime.</p><ul><li>model_id</li><li>benchmark_id</li><li>scoring_mode</li><li>harness_name</li><li>harness_version</li><li>n_shot</li><li>benchmark_variant</li><li>judge_model</li><li>evaluation_timestamp</li><li>prompt_template_hash</li><li>answer_parser_version<small>when scoring_mode is generation</small></li><li>judge_prompt_hash<small>when a judge produces the score</small></li><li>judge_score_rule<small>when a judge produces the score</small></li></ul></div><div><h3>Recommended <span class="es-small">5 fields</span></h3><p>For reproducibility: decoding settings, seed, quantization and hardware, needed to re-run the evaluation.</p><ul><li>temperature</li><li>top_p</li><li>quantization</li><li>hardware</li><li>random_seed</li></ul></div><div><h3>Full <span class="es-small">3 fields</span></h3><p>For audit: raw outputs, the contamination check and compute.</p><ul><li>provenance_url</li><li>contamination_check</li><li>compute_hours</li></ul></div></div>
   </section>
 
   <section class="es-section">
@@ -157,7 +157,7 @@
     </ul>
   </div>
 </footer>
-<script src="data/spec.js?v=838b088f" defer></script>
+<script src="data/spec.js?v=a872355e" defer></script>
 <script src="assets/js/site.js?v=388bdc60" defer></script>
 <script src="assets/js/home.js?v=4133fe35" defer></script>
 </body>

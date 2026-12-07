@@ -14,7 +14,7 @@
 
   /* ---------- 1. the form, generated from the field list ---------- */
   function control(f) {
-    var id = "f-" + f.name, hint = esc(f.description) + ". " + esc(f.form_hint || f.guidance), input;
+    var id = "f-" + f.name, more = f.form_hint || f.guidance, hint = esc(f.description) + "." + (more ? " " + esc(more) : ""), input;
     if (f.type === "enum") {
       input = '<select class="es-select" id="' + id + '" data-field="' + f.name + '"><option value="">Not on record</option>' +
         f.enum.map(function (v) { return "<option>" + esc(v) + "</option>"; }).join("") + "</select>";

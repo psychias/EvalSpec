@@ -206,15 +206,16 @@ def field_tables(spec) -> str:
         for f in fields:
             when = f'<span class="es-when">{esc(APPLIES[f["applies"]])}</span>' if f["applies"] != "always" else ""
             new = '<span class="es-new">no EEE path: added by EvalSpec</span>' if f.get("new_in_evalspec") else ""
+            see = f' See <a href="{esc(f["see"]["href"])}">{esc(f["see"]["text"])}</a>.' if f.get("see") else ""
             why = f'<span class="es-why">In the paper: {esc(f["because"])}</span>' if f.get("because") else ""
             kind = TYPE_LABEL[f["type"]]
             if f["type"] == "enum":
                 kind = "<br>".join(f"<code>{esc(v)}</code>" for v in f["enum"])
             rows.append(f'<tr id="field-{esc(f["name"])}"><td><code>{wrap_name(f["name"])}</code>{when}</td>'
-                        f'<td>{esc(f["description"])}. {esc(f["guidance"])}{why}</td>'
+                        f'<td>{esc(f["description"])}.{" " + esc(f["guidance"]) if f["guidance"] else ""}{see}{why}</td>'
                         f'<td class="es-type">{kind}</td>'
                         f'<td class="es-path"><code>{path(f["eee_path"])}</code>{new}</td></tr>')
-        out.append(f'<table class="es-fieldtable"><caption>{esc(tier["label"])} <small>For {esc(tier["purpose"])}. {esc(tier["description"])} '
+        out.append(f'<table class="es-fieldtable"><caption>{esc(tier["label"])} <small>{esc(tier["description"])} '
                    f'{len(fields)} fields.</small></caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th>'
                    f'<th scope="col">Value</th><th scope="col">Where it lives in an EEE file</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
     return "".join(out)

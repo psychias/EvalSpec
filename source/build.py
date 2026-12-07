@@ -350,13 +350,15 @@ def data_page(cfg, reg, meta, base):
     stats = reg["stats"]
     rows = [
         (f'{ds["name"]} datastore', "the home of every submission",
-         "One file per source with one Every Eval Ever record per line, author-reported and predicted. New records arrive as pull requests.",
+         "One file per source with one Every Eval Ever entry per line, author-reported and predicted; each of the paper's 12 sources (Table 1) has one file, "
+         "and all arXiv papers share one. New records arrive as pull requests.",
          f"EEE {esc(eee)} with eight added fields<br>{data}",
          [("Datastore on Hugging Face", ds["url"]), (f'The {blocks.num(stats["records"])} records on this site as CSV', "data/records.csv"),
           ("The board as CSV", "data/board.csv"), ("Counts as JSON", "data/stats.json")]),
         ("The paper's corpus", "frozen",
          "46,559 records from 12 sources, harmonized for the paper: ten leaderboards and structured repositories, 100 arXiv papers "
-         "read by a language model, and Papers With Code. It is the set of predicted records the datastore starts from.",
+         "read by a language model, and Papers With Code. The datastore contains the full corpus. Of these records, 854 extracted records lack a model, "
+         "a benchmark, or a numeric score and are therefore not listed on this site, which shows the remaining 45,705.",
          f"As analysed in the paper<br>{data}",
          [("In the datastore", ds["url"]), ("Sources table as CSV", "data/paper/sources.csv"), ("Coverage table as CSV", "data/paper/coverage.csv")]),
         (f"EvalSpec {v}", "the specification",
@@ -369,12 +371,13 @@ def data_page(cfg, reg, meta, base):
          "the same rules run in the browser on the Submit page.",
          code, [("evalspec.py", "tools/evalspec.py"), ("evalspec.js", "assets/js/evalspec.js"), ("Check a record in the browser", "submit.html#check")]),
         ("Emission hook", "for lm-evaluation-harness",
-         "Writes one record per task from the objects the harness returns at the end of a run.",
+         "Writes one record per task from the objects the harness returns at the end of a run. Its records fill part of the Required tier; see "
+         '<a href="spec.html#formats">Spec</a>.',
          code, [("lm_eval_to_evalspec.py", f'{links["code"]}/blob/main/src/emission_hooks/lm_eval_to_evalspec.py'), ("How to use it", "submit.html#route-run")]),
         ("Code and experiment records", "",
          "The extraction and analysis pipeline, and the logs of the controlled experiments on prompt format, temperature, scoring mode, "
          "harness version and judges.",
-         f"{code} (code)<br>{data} (records)", [("Code repository", links["code"])]),
+         code, [("Code repository", links["code"])]),
         ("Tables from the paper", "",
          "Numbers from the paper's tables and figures that this site draws: the sources and their metadata coverage (Table 1, "
          "Figure 2, Appendix A5), the case-study scores (Sections 4 and 5), score changes between single settings (Figure 4), "
@@ -388,9 +391,28 @@ def data_page(cfg, reg, meta, base):
     doc = example_doc(meta["root"] / path, reg)
     if len(doc["evaluation_results"]) > 1:
         doc["evaluation_results"], shortened = doc["evaluation_results"][:1], True
-    caption = (f'A record from <code>{esc(path)}</code>' if path.endswith(".jsonl") else f'The file <code>{esc(path)}</code>') + ' of the datastore this site was built from' + (", shortened to its first result." if shortened else ".")
+    caption = (f'An entry from <code>{esc(path)}</code>' if path.endswith(".jsonl") else f'The file <code>{esc(path)}</code>') + ' of the datastore this site was built from' + (", shortened to its first result." if shortened else ".")
+    caption += example_notes(doc)
     return {**base, "releases": blocks.releases(rows), "file_example": esc(json.dumps(doc, indent=2, ensure_ascii=False)),
             "file_example_caption": caption}
+
+
+def example_notes(doc) -> str:
+    """Where an entry written before the provenance tags departs from the spec, say so under it."""
+    details = (doc.get("source_metadata") or {}).get("additional_details") or {}
+    if "evidence_source" in details:
+        return ""
+    result = (doc.get("evaluation_results") or [{}])[0]
+    parts = []
+    if result.get("evaluation_timestamp", doc.get("evaluation_timestamp")) == doc.get("retrieved_timestamp"):
+        parts.append("its <code>evaluation_timestamp</code> holds the extraction date")
+    if ((result.get("generation_config") or {}).get("generation_args") or {}).get("prompt_template"):
+        parts.append("<code>prompt_template</code> a label rather than the prompt")
+    text = " This entry predates the provenance tags" + ("; " + ", and ".join(parts) if parts else "") + "."
+    if "validated" in details:
+        text += (" The <code>validated</code> flag marks whether the extracted values (score, model, benchmark, metric, and settings) "
+                 "appear in the paper's text, as determined by automatic string matching rather than manual review.")
+    return text
 
 
 def example_file(reg) -> tuple[str, bool]:

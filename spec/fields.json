@@ -6,7 +6,7 @@
   "extends": {
     "name": "Every Eval Ever (EEE)",
     "version": "0.2.1",
-    "note": "EvalSpec is a conformance profile that extends EEE v0.2.1, plus the eight additional fields used in the paper. Every EvalSpec record is an EEE record. EvalSpec makes existing EEE slots mandatory and writes the fields EEE has no slot for in generation_config.additional_details."
+    "note": "EvalSpec extends EEE v0.2.1, plus the eight additional fields used in the paper. Every EvalSpec record is an EEE record. EvalSpec makes existing EEE slots mandatory and writes the fields EEE has no slot for in generation_config.additional_details."
   },
   "tiers": [
     {

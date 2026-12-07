@@ -187,4 +187,4 @@ contain its visible text, and the two faint footnote back-links.
 The article's layout follows the open-source Distill article template (Apache-2.0, The
 Distill Template Authors). The typefaces are Atkinson Hyperlegible Next and Atkinson
 Hyperlegible Mono (SIL Open Font License 1.1, `assets/fonts/OFL.txt`), served from this
-folder. EvalSpec is a conformance profile that extends the Every Eval Ever schema.
+folder. EvalSpec extends the Every Eval Ever schema.

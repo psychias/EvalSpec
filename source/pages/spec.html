@@ -38,13 +38,13 @@
 
       <section id="eee">
         <h2>Relation to Every Eval Ever</h2>
-        <p>EvalSpec is a conformance profile that extends the <a href="{{eee_url}}">Every Eval Ever</a> (EEE) schema, not a competing format. EEE stores a model's result on a benchmark, together with its source and its evaluation library, as one JSON file. EvalSpec makes existing EEE slots mandatory and writes the fields EEE has no slot for in <code>generation_config.additional_details</code>.</p>
+        <p>EvalSpec extends the <a href="{{eee_url}}">Every Eval Ever</a> (EEE) schema. EEE stores a model's result on a benchmark, together with its source and its evaluation library, as one JSON file. EvalSpec is a conformance profile over this schema, not a competing format.</p>
         <p>The records behind the paper use EEE {{eee_version}} with eight additional fields: <code>shots</code>, <code>chain_of_thought</code> and <code>reasoning_mode</code> in <code>generation_args</code>; <code>parameter_count</code>, <code>quantization</code> and <code>model_alignment</code> in <code>model_info</code>; <code>dataset_split</code> and <code>sample_size</code> in <code>source_data</code>. These are extensions of the schema and are separate from the 21 EvalSpec fields. Two of them hold EvalSpec fields: <code>shots</code> holds <code>n_shot</code>, and <code>quantization</code> is the field of the same name.</p>
         <ul>
           <li>Every EvalSpec record is a valid EEE file. A tool that reads EEE reads an EvalSpec record unchanged.</li>
           <li>Where EEE has a slot for a field, EvalSpec names that slot and makes it mandatory.</li>
           <li>Where EEE has none, the field is written as text in <code>generation_config.additional_details</code> of the result it describes. EEE reserves that object for further key and value pairs, so the file stays valid.</li>
-          <li>Of the fields written in <code>additional_details</code>, <code>scoring_mode</code> is the one the paper identifies as missing from EEE. Base EEE leaves the scoring mode implicit in the metric name at best, as in <code>acc_norm</code> against <code>accuracy</code>.</li>
+          <li>No EEE path carries <code>scoring_mode</code>, leaving it implicit in the metric name at best, as in <code>acc_norm</code> against <code>accuracy</code>.</li>
         </ul>
         <p>The schema file the tools check against is <a href="spec/eee-{{eee_version}}-extended.schema.json">eee-{{eee_version}}-extended.schema.json</a>, copied from the paper's code repository.</p>
       </section>
@@ -190,7 +190,6 @@ The records are available at &lt;address&gt; and in the {{datastore_name}} datas
         <h3>Open questions</h3>
         <ul>
           <li><b>EEE paths.</b> The paper fixes the path of <code>judge_model</code> and states that <code>scoring_mode</code> has none. The remaining paths in the tables above are this version's reading and may change.</li>
-          <li><b>Merged scores.</b> When two stages contribute to one merged score, for example a score that averages a log-likelihood accuracy and a judge rating, the primary stage goes in <code>scoring_mode</code>. Which stage counts as primary is not yet fixed.</li>
           <li><b>Rescaled scores.</b> Whether a score is raw or rescaled is recorded in free text today. A dedicated field is a candidate for the next version.</li>
           <li><b>What a prompt hash covers.</b> The released hook hashes the task template only. A conformant hash also covers the system instruction and the chat template, and the exact canonical form is not yet fixed.</li>
           <li><b>Newer EEE versions.</b> EEE has moved on since {{eee_version}}. The profile will need to be restated over a later version.</li>

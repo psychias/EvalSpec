@@ -8,7 +8,7 @@ dataset. This site is built around the standard. The article is one of its eight
 | Purpose | Present the paper | Host EvalSpec as a reporting standard: specify it, look records up, take submissions, show what has been submitted. The paper is the evidence for it |
 | Home page | The article | What EvalSpec is, a lookup by Hugging Face id, three findings of the paper, the ways to report a result, the citation |
 | EvalSpec | A section and a figure in the article | A specification page: version, field tables with types and rules, scoring modes, provenance tags, conformance, the mapping onto Every Eval Ever, JSON Schema, worked examples, open questions |
-| Relation to EEE | Mentioned in the article | Stated on the home page and the Spec page: EvalSpec is a conformance profile that extends the EEE schema, and every record is an EEE file |
+| Relation to EEE | Mentioned in the article | Stated on the home page and the Spec page: EvalSpec extends the EEE schema, and every record is an EEE file |
 | Records | Not shown; a link to the dataset | A registry: every record with its fields and who filled each one in, and a page for each model |
 | Lookup | None | By Hugging Face id, with suggestions while typing. `organisation/name` and `name` find the same model |
 | Leaderboard | None | A transparency board. Sources are ranked by how much of their procedure they report first-hand. Scores are never ranked |
